@@ -363,6 +363,11 @@ kbd{font:600 11.5px var(--font-body); background:var(--bg); border:1px solid var
 .gantt .gc.gr{background-color:rgba(242,153,28,.55)}
 .gantt .gc.gs.gr{background-image:repeating-linear-gradient(45deg, rgba(46,125,79,.45) 0 4px, rgba(242,153,28,.35) 4px 8px)}
 .gantt .glegend{grid-column:1 / -1; color:var(--muted); font-size:11.5px; padding:5px 8px}
+/* légende illustrée : chaque pastille reprend EXACTEMENT le dessin des cases de la frise */
+.gantt .glegend.gkey{display:flex; flex-wrap:wrap; gap:6px 16px; align-items:center; color:var(--fg); font-size:12px; padding:7px 8px}
+.gantt .gkey .gk{display:inline-flex; align-items:center; gap:6px; white-space:nowrap}
+.gantt .gkey .gc{display:inline-block; width:30px; height:18px; min-height:0; flex:none; border:1px solid var(--line); border-radius:4px}
+.gantt .gkey .gfrost{color:#3a79c9; font-weight:700}
 /* liste des achats */
 .achats{display:flex; flex-direction:column; gap:4px; max-width:560px}
 .achats .ar{display:flex; align-items:center; gap:8px; background:var(--surface); border:1px solid var(--line); border-radius:10px; padding:5px 10px 5px 6px; font-size:13px}
@@ -3357,7 +3362,13 @@ function ganttHTML(y){
   // tri par début d'activité (semis, sinon plantation, sinon récolte)
   const startOf = k => { const c = cropCal(k); return (c.s && c.s[0]) || (c.p && c.p[0]) || (c.r && c.r[0]) || 13; };
   ks.sort((a,b)=>startOf(a)-startOf(b) || CROPS[a].l.localeCompare(CROPS[b].l));
-  let h = '<div class="gantt"><div class="gh"></div>';
+  // légende illustrée, en tête de frise : une pastille par dessin, faite avec les mêmes classes que les cases
+  const key = [['gs','semis possible'], ['gp','plantation'], ['gr','récolte'], ['gs gr','semis et récolte le même mois']];
+  let h = '<div class="gantt"><div class="glegend gkey">'
+    + key.map(([c, txt])=>'<span class="gk"><span class="gc '+c+'" data-key="'+c+'"></span>'+txt+'</span>').join('')
+    + '<span class="gk"><span class="gfrost">❄</span>mois à risque de gel</span>'
+    + '<span class="gk"><span class="hint">⤷</span>double culture</span></div>'
+    + '<div class="gh"></div>';
   for (let m=1; m<=12; m++){
     const frost = m < Math.ceil(gel.sp) || m > Math.floor(gel.au) || (m===Math.floor(gel.au) && gel.au%1===0);
     h += '<div class="gh'+(frost?' frost':'')+'">'+MOIS_C[m-1].replace('.','')+(frost?' ❄':'')+'</div>';
@@ -3370,7 +3381,7 @@ function ganttHTML(y){
       h += '<div class="gc'+cls+'" title="'+esc(CROPS[k].l)+' — '+MOIS_L[m-1]+'"></div>';
     }
   }
-  h += '<div class="glegend">Hachures vertes = semis possible · ● = plantation · orange = récolte · ⤷ = double culture. Détails et nuances : la fiche de chaque culture.</div></div>';
+  h += '<div class="glegend">Détails et nuances : la fiche de chaque culture.</div></div>';
   return h;
 }
 // badge « tâches ce mois-ci » sur l'onglet (année affichée, mois réel)
@@ -4670,7 +4681,7 @@ function renderTerrain(){
   html += '<label class="trow" style="margin-top:10px;cursor:pointer" title="Connecté, l’application lit au plus une fois par jour un petit fichier en ligne. Elle n’envoie rien.">'
     + '<input type="checkbox" id="maj-auto"'+(majPrefs().off ? '' : ' checked')+'>&nbsp;Me prévenir des nouvelles versions</label>'
     + '<p class="hint" style="margin-top:2px">Version installée : <b>'+esc(APP_VERSION)+'</b>. Seul contact de l’application avec internet ; rien n’est envoyé.</p>';
-  html += '<div class="btnrow" style="margin-top:10px"><button class="action" id="btn-selftest">🧪 Lancer l’autotest (129 vérifications)</button></div>';
+  html += '<div class="btnrow" style="margin-top:10px"><button class="action" id="btn-selftest">🧪 Lancer l’autotest (130 vérifications)</button></div>';
   html += '<div class="btnrow" style="margin-top:10px">'
     + '<button class="action danger" id="btn-clear-terrain">Vider le terrain (planches)</button>'
     + '<button class="action danger" id="btn-blank-all">Tout vider — repartir de zéro</button>'
@@ -5815,7 +5826,7 @@ function santeChipsHTML(k, pos, max){
 }
 
 /* ================= Autotest intégré =================
-   129 vérifications : cohérence des données, géométrie, moteur de proposition,
+   130 vérifications : cohérence des données, géométrie, moteur de proposition,
    chaque type d'alerte sur des scénarios fabriqués, état/sauvegarde, rendu.
    Tout l'état est sauvegardé avant et restauré après : lancer l'autotest est sans risque. */
 function runSelfTest(){
@@ -6361,6 +6372,23 @@ function runSelfTest(){
       const ok = !interAt('8000','2,2');
       curYear = cy; delete STATE.years['8000']; delete STATE.inter['8000'];
       return ok;
+    });
+    T('calendrier : légende illustrée — une pastille par dessin de la frise, aux mêmes classes que les cases', ()=>{
+      const y = '8000', garde = STATE.years[y], gi = STATE.inter[y];
+      try{
+        return withTerrain(['0,0'], ()=>{
+          STATE.years[y] = {'0,0':'tomate'};
+          const d = document.createElement('div'); d.innerHTML = ganttHTML(y);
+          const pastilles = [...d.querySelectorAll('.glegend.gkey .gc')].map(e=>e.dataset.key);
+          const txt = d.querySelector('.glegend.gkey').textContent;
+          return pastilles.join('|')==='gs|gp|gr|gs gr' && /semis possible/.test(txt) && /plantation/.test(txt)
+            && /récolte/.test(txt) && /gel/.test(txt) && /double culture/.test(txt)
+            && d.querySelector('.gantt').firstElementChild.classList.contains('gkey');
+        });
+      } finally {
+        if (garde===undefined) delete STATE.years[y]; else STATE.years[y] = garde;
+        if (gi===undefined) delete STATE.inter[y]; else STATE.inter[y] = gi;
+      }
     });
     T('gel : réglage présent, gélives reconnues, mois ❄ sur la frise', ()=>{
       const g = STATE.config.gel;
@@ -6956,7 +6984,7 @@ function runSelfTest(){
    LIT un petit fichier public qui donne le numéro de la dernière version. Elle n'envoie rien.
    Au plus une fois par jour, désactivable dans Réglages → Terrain, jamais de mise à jour
    automatique : elle prévient, la personne décide. Hors connexion, l'échec est silencieux. */
-const APP_VERSION = '2026-12-18';
+const APP_VERSION = '2026-12-18.2';
 const MAJ_URL = 'https://fortafai-collab.github.io/mon-potager/version.json';
 const MAJ_KEY = 'potager.maj';      // clé à part : le format de « potager.v2 » ne bouge pas
 const MAJ_JOUR = 24*3600*1000;
