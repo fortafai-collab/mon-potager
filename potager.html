@@ -84,7 +84,7 @@ header.app{padding-block:20px 0}
 .brand{display:flex; align-items:baseline; gap:14px; flex-wrap:wrap}
 h1{font-family:var(--font-display); font-weight:800; font-size:clamp(24px,3.5vw,30px); margin:0; letter-spacing:-.02em}
 .brand .sub{color:var(--muted); font-size:13.5px}
-nav.tabs{display:flex; gap:4px; margin-top:14px; border-bottom:1px solid var(--line)}
+nav.tabs{display:flex; flex-wrap:wrap; gap:4px; margin-top:14px; border-bottom:1px solid var(--line)}
 nav.tabs button{
   font:600 14px var(--font-display); color:var(--muted);
   background:none; border:none; border-bottom:3px solid transparent;
@@ -540,7 +540,10 @@ footer.note{color:var(--muted); font-size:12.5px; margin-top:26px; border-top:1p
   <nav class="tabs" role="tablist">
     <button role="tab" aria-selected="true" data-tab="plans" title="Vos plans de potager, année par année">Plans</button>
     <button role="tab" aria-selected="false" data-tab="calendrier" title="Que semer, planter, récolter ce mois-ci d'après votre plan — et la liste des achats">📆 Calendrier<span class="calbadge" id="cal-badge" hidden></span></button>
-    <button role="tab" aria-selected="false" data-tab="regles" title="Rotation, testeur d'associations, fiches de culture, familles botaniques">Règles &amp; associations</button>
+    <button role="tab" aria-selected="false" data-tab="regles" title="Rotation, testeur d'associations, tableau des associations, familles botaniques">Règles &amp; associations</button>
+    <button role="tab" aria-selected="false" data-tab="regles" data-rsec="fiches" title="Tout sur chaque légume : semis, plantation, récolte, exposition, associations, santé">📋 Fiches</button>
+    <button role="tab" aria-selected="false" data-tab="regles" data-rsec="sante" title="Maladies, ravageurs et plantes alliées : reconnaître, soigner en bio, prévenir">🩺 Santé</button>
+    <button role="tab" aria-selected="false" data-tab="regles" data-rsec="sauvages" title="Les plantes sauvages comestibles, et les confusions dangereuses">🌾 Sauvages</button>
   </nav>
 </header>
 <main>
@@ -647,15 +650,13 @@ footer.note{color:var(--muted); font-size:12.5px; margin-top:26px; border-top:1p
 </section>
 
 <section id="tab-regles" hidden>
-  <!-- la page est organisée en onglets : un par grand sujet -->
+  <!-- quatre rubriques dans cette rangée ; Fiches, Santé et Sauvages ont leur onglet dans la
+       barre du haut (RTOP) mais vivent ici, comme panneaux .rsec : la rangée se cache alors -->
   <div class="htabs" id="rtabs" role="tablist" style="max-width:860px">
     <button class="on" data-rsec="rotation">🔄 Rotation</button>
     <button data-rsec="tester">⚖ Tester une association</button>
-    <button data-rsec="fiches">📋 Fiches culture</button>
     <button data-rsec="assoc">🤝 Associations</button>
     <button data-rsec="familles">🌿 Familles botaniques</button>
-    <button data-rsec="sante">🩺 Santé</button>
-    <button data-rsec="sauvages">🌾 Sauvages comestibles</button>
   </div>
   <div class="rsec on" data-rsec="rotation">
   <h2>Rotation des familles</h2>
@@ -990,7 +991,7 @@ footer.note{color:var(--muted); font-size:12.5px; margin-top:26px; border-top:1p
     <div class="hsec" data-hsec="5">
     <h3>L'onglet « Règles &amp; associations »</h3>
     <ul>
-      <li>La page est organisée en <b>onglets</b> : Rotation · Tester une association · Fiches culture · Associations · Familles botaniques · 🩺 Santé · 🌾 Sauvages comestibles. Cliquer un légume dans «&nbsp;Associations&nbsp;» ou «&nbsp;Familles&nbsp;» ouvre directement sa fiche — et le bouton flottant <b>«&nbsp;← Retour&nbsp;»</b> (en bas à gauche) ramène toujours d'où l'on vient, même après plusieurs fiches enchaînées.</li>
+      <li>La barre du haut donne accès à tout : <b>Règles &amp; associations</b> (quatre rubriques : Rotation · Tester une association · Associations · Familles botaniques), et trois onglets à part, <b>📋 Fiches</b>, <b>🩺 Santé</b> et <b>🌾 Sauvages</b>. Cliquer un légume dans «&nbsp;Associations&nbsp;» ou «&nbsp;Familles&nbsp;» ouvre directement sa fiche — et le bouton flottant <b>«&nbsp;← Retour&nbsp;»</b> (en bas à gauche) ramène toujours d'où l'on vient, même après plusieurs fiches enchaînées.</li>
       <li><b>🌾 Sauvages comestibles</b> : les meilleures plantes sauvages de nos campagnes (accent sur le littoral et les murets de l'Ouest 🌊 : nombril de Vénus, criste marine, salicorne…) — où, quand, ce qui se mange, et surtout les <b>confusions dangereuses</b> en rouge. Règle d'or affichée en tête : on ne consomme jamais sans identification certaine, et prudence absolue avec les ombellifères sauvages.</li>
       <li><b>Tester une association</b> : choisissez deux légumes → verdict immédiat, avec son niveau de preuve («&nbsp;★ effet documenté&nbsp;» expliqué, ou «&nbsp;tradition jardinière&nbsp;»).</li>
       <li><b>Fiche culture</b> : liste classée par type (fruits, feuilles, racines…) avec <b>filtre par premières lettres</b>, ou cliquez un légume dans le tableau ou les familles → semis, plantation, récolte, exposition, sol, <b>besoin en eau</b>, <b>températures</b>, <b>résistance au gel</b> (et jusqu'à combien de °C), gabarit (hauteur/ombre), <b>🧬 hybridation</b> (avec quoi la culture se croise si vous récoltez vos graines), espacement, <b>👣 empreinte au sol</b> (diamètre du plant et largeur de planche minimale sur le plan — les propositions, alertes et suggestions en tiennent compte), astuce, associations, et votre propre historique.</li>
@@ -1062,7 +1063,7 @@ footer.note{color:var(--muted); font-size:12.5px; margin-top:26px; border-top:1p
       <figcaption>Le calque colore les cultures sensibles autour d'un foyer simulé, selon la distance et le mode de déplacement de la menace (vent, éclaboussures, sol, insecte…).</figcaption>
     </figure>
     <ul>
-      <li><b>Où trouver l'info au bon moment ?</b> Au <b>survol</b> d'une case : ses 3 principales menaces. Dans le panneau <b>Inspecter</b>, onglet <b>🩺 Santé</b> : ses menaces en boutons <i>et les fleurs alliées à planter à proximité</i> (un clic arme le pinceau). Dans la <b>fiche culture</b> : identification (photo), symptômes, <b>lutte bio</b>, prévention et alliées. Dans <b>Règles &amp; associations → 🩺 Santé</b> : l'encyclopédie complète, filtrable, en trois sous-onglets (maladies / ravageurs / alliées). Une <b>loupe</b> agrandit chaque photo survolée pour bien identifier.</li>
+      <li><b>Où trouver l'info au bon moment ?</b> Au <b>survol</b> d'une case : ses 3 principales menaces. Dans le panneau <b>Inspecter</b>, onglet <b>🩺 Santé</b> : ses menaces en boutons <i>et les fleurs alliées à planter à proximité</i> (un clic arme le pinceau). Dans la <b>fiche culture</b> : identification (photo), symptômes, <b>lutte bio</b>, prévention et alliées. Dans l'onglet <b>🩺 Santé</b> de la barre du haut : l'encyclopédie complète, filtrable, en trois sous-onglets (maladies / ravageurs / alliées). Une <b>loupe</b> agrandit chaque photo survolée pour bien identifier.</li>
       <li><b>Le calque de propagation :</b> cliquez une menace (🩺) au survol ou dans Inspecter → le foyer est cerclé de rouge, les cultures sensibles se teintent selon le risque, les autres se grisent. Le bandeau au-dessus du plan rappelle comment la menace voyage et <b>comment couper sa route</b>. <kbd>Échap</kbd> ou «&nbsp;✕&nbsp;» pour fermer.</li>
       <li><b>Lutte biologique uniquement</b> : prévention (rotation — déjà vérifiée par les alertes —, filets, arrosage au pied, aération), traitements doux (savon noir, soufre, lait, <i>Bacillus thuringiensis</i>…) et <b>plantes alliées</b> (œillet d'Inde contre les nématodes ★, capucine plante-piège…). ★ = effet documenté, le reste = tradition jardinière.</li>
       <li>Les maladies «&nbsp;du sol&nbsp;» (hernie, verticilliose…) survivent des années dans la terre : le calque et les fiches rappellent la durée — c'est la rotation qui protège, pas un traitement.</li>
@@ -3263,7 +3264,7 @@ const RTAB_LBL = {rotation:'Rotation', tester:'le testeur', fiches:'la fiche', a
   familles:'les familles', sante:'Santé', sauvages:'les sauvages'};
 function navWhere(){
   const tab = ['plans','calendrier','regles'].find(t=>{ const el = document.getElementById('tab-'+t); return el && !el.hidden; }) || 'plans';
-  const rb = document.querySelector('#rtabs button.on');
+  const rb = document.querySelector('#tab-regles .rsec.on');
   const sb = document.querySelector('#stabs button.on');
   return {tab, rtab: rb ? rb.dataset.rsec : null, stab: sb ? sb.dataset.ssec : null,
           fiche: currentFiche, y: window.scrollY || 0};
@@ -4069,7 +4070,7 @@ function renderInfoCard(){
             +thumb(a)+'<span class="sw" style="background:'+cropColor(a)+'"></span>'+esc(CROPS[a].l)+'</button>').join('')
         + '</div>';
     }
-    if (sante) sante += '<p class="hint" style="margin:8px 0 0">Lutte bio et prévention détaillées : fiche culture (Règles &amp; associations).</p>';
+    if (sante) sante += '<p class="hint" style="margin:8px 0 0">Lutte bio et prévention détaillées : onglet 📋 Fiches.</p>';
   }
   const panes = {infos, suggestions: sugHtml, double: interHtml, sante};
   if (!panes[infoTab]) infoTab = 'infos';
@@ -4683,7 +4684,7 @@ function renderTerrain(){
   html += '<label class="trow" style="margin-top:10px;cursor:pointer" title="Connecté, l’application lit au plus une fois par jour un petit fichier en ligne. Elle n’envoie rien.">'
     + '<input type="checkbox" id="maj-auto"'+(majPrefs().off ? '' : ' checked')+'>&nbsp;Me prévenir des nouvelles versions</label>'
     + '<p class="hint" style="margin-top:2px">Version installée : <b>'+esc(APP_VERSION)+'</b>. Seul contact de l’application avec internet ; rien n’est envoyé.</p>';
-  html += '<div class="btnrow" style="margin-top:10px"><button class="action" id="btn-selftest">🧪 Lancer l’autotest (131 vérifications)</button></div>';
+  html += '<div class="btnrow" style="margin-top:10px"><button class="action" id="btn-selftest">🧪 Lancer l’autotest (132 vérifications)</button></div>';
   html += '<div class="btnrow" style="margin-top:10px">'
     + '<button class="action danger" id="btn-clear-terrain">Vider le terrain (planches)</button>'
     + '<button class="action danger" id="btn-blank-all">Tout vider — repartir de zéro</button>'
@@ -5175,7 +5176,14 @@ document.getElementById('assoc-search').addEventListener('input', e=>{
 document.querySelector('nav.tabs').addEventListener('click', e=>{
   const b = e.target.closest('button[data-tab]'); if (!b) return;
   for (const t of ['plans','calendrier','regles']) document.getElementById('tab-'+t).hidden = (t!==b.dataset.tab);
-  document.querySelectorAll('nav.tabs button').forEach(x=>x.setAttribute('aria-selected', x===b));
+  if (b.dataset.tab==='regles'){
+    // Fiches / Santé / Sauvages : leur rubrique directement ; « Règles & associations » :
+    // la dernière de ses quatre rubriques consultée (jamais une des trois autres)
+    const cur = document.querySelector('#tab-regles .rsec.on');
+    if (b.dataset.rsec) showRtab(b.dataset.rsec);
+    else if (!cur || RTOP.includes(cur.dataset.rsec)) showRtab(lastRegle);
+  }
+  syncNav();
   if (b.dataset.tab==='calendrier') renderCalendrier();   // toujours à jour du plan affiché
   // navigation choisie à la main : les « retours » mémorisés sont périmés
   if (!navAuto){ navStack.length = 0; navBtn(); }
@@ -5557,10 +5565,25 @@ document.getElementById('htabs').addEventListener('click', e=>{
   document.querySelectorAll('#htabs button').forEach(x=>x.classList.toggle('on', x===b));
   document.querySelectorAll('.helpcard .hsec').forEach(s=>s.classList.toggle('on', s.dataset.hsec===b.dataset.hsec));
 });
+// Rubriques montées au premier plan : elles ont leur onglet dans la barre du haut, mais
+// restent des panneaux .rsec de la page Règles (un seul mécanisme : showRtab).
+const RTOP = ['fiches', 'sante', 'sauvages'];
+let lastRegle = 'rotation';
+// la barre du haut dit où l'on est : l'onglet de la rubrique si elle en a un, sinon celui de la page
+function syncNav(){
+  const tab = ['plans','calendrier','regles'].find(x=>!document.getElementById('tab-'+x).hidden) || 'plans';
+  const cur = document.querySelector('#tab-regles .rsec.on');
+  const rsec = (tab==='regles' && cur && RTOP.includes(cur.dataset.rsec)) ? cur.dataset.rsec : '';
+  document.querySelectorAll('nav.tabs button[data-tab]').forEach(x=>
+    x.setAttribute('aria-selected', x.dataset.tab===tab && (x.dataset.rsec||'')===rsec));
+  document.getElementById('rtabs').hidden = !!rsec;   // la rangée ne concerne que ses quatre rubriques
+}
 // onglets de la page Règles & associations (ouvrir une fiche y bascule aussi)
 function showRtab(name){
   document.querySelectorAll('#rtabs button').forEach(x=>x.classList.toggle('on', x.dataset.rsec===name));
   document.querySelectorAll('#tab-regles .rsec').forEach(s=>s.classList.toggle('on', s.dataset.rsec===name));
+  if (!RTOP.includes(name)) lastRegle = name;
+  syncNav();
 }
 document.getElementById('rtabs').addEventListener('click', e=>{
   const b = e.target.closest('button[data-rsec]');
@@ -5828,7 +5851,7 @@ function santeChipsHTML(k, pos, max){
 }
 
 /* ================= Autotest intégré =================
-   131 vérifications : cohérence des données, géométrie, moteur de proposition,
+   132 vérifications : cohérence des données, géométrie, moteur de proposition,
    chaque type d'alerte sur des scénarios fabriqués, état/sauvegarde, rendu.
    Tout l'état est sauvegardé avant et restauré après : lancer l'autotest est sans risque. */
 function runSelfTest(){
@@ -6614,7 +6637,7 @@ function runSelfTest(){
         && document.getElementById('cal-gantt').innerHTML.length > 0;
       calMonth = was;
       renderCalBadge();
-      return n===3 && okR && !!document.getElementById('cal-badge');
+      return n===6 && okR && !!document.getElementById('cal-badge');
     });
     T('fiches : l’emoji du légume figure dans la liste déroulante', ()=>
       cropOptions('tomate').includes('🍅') && cropOptions(null).includes('🥕'));
@@ -6654,14 +6677,44 @@ function runSelfTest(){
         && !cropDropHTML('nav').includes('data-k="tomate"');             // filtre efficace
     });
     T('règles : chaque onglet a son panneau, et openFiche bascule', ()=>{
-      const tabs = [...document.querySelectorAll('#rtabs button')].map(b=>b.dataset.rsec);
+      // 4 rubriques dans la rangée + 3 montées dans la barre du haut = les 7 panneaux, chacun une fois
+      const rang = [...document.querySelectorAll('#rtabs button')].map(b=>b.dataset.rsec);
+      const haut = [...document.querySelectorAll('nav.tabs button[data-rsec]')].map(b=>b.dataset.rsec);
+      const tabs = rang.concat(haut);
       const secs = [...document.querySelectorAll('#tab-regles .rsec')].map(s=>s.dataset.rsec);
-      if (tabs.length!==7 || tabs.length!==secs.length
+      if (rang.length!==4 || haut.join()!==RTOP.join() || tabs.length!==secs.length
         || !tabs.every(t=>secs.filter(s=>s===t).length===1)) return false;
       openFiche('tomate');
       const ok = document.querySelector('#tab-regles .rsec[data-rsec="fiches"]').classList.contains('on');
       showRtab('rotation');
       return ok;
+    });
+    T('navigation : Fiches, Santé et Sauvages au premier plan — un clic, le bon onglet allumé, la rangée cachée', ()=>{
+      const save = navStack.slice(), d0 = navWhere(), sel = ()=>[...document.querySelectorAll('nav.tabs button[aria-selected="true"]')];
+      const clic = q=>{ navAuto = true; document.querySelector(q).click(); navAuto = false; };
+      try{
+        clic('nav.tabs button[data-tab="regles"]:not([data-rsec])'); showRtab('assoc');
+        let ok = sel().length===1 && !sel()[0].dataset.rsec && !document.getElementById('rtabs').hidden;
+        for (const r of RTOP){
+          clic('nav.tabs button[data-rsec="'+r+'"]');
+          ok = ok && !document.getElementById('tab-regles').hidden
+            && document.querySelector('#tab-regles .rsec.on').dataset.rsec===r
+            && sel().length===1 && sel()[0].dataset.rsec===r
+            && document.getElementById('rtabs').hidden && navWhere().rtab===r;
+        }
+        // retour sur « Règles & associations » : la rubrique quittée (Associations), pas Sauvages
+        clic('nav.tabs button[data-tab="regles"]:not([data-rsec])');
+        ok = ok && navWhere().rtab==='assoc' && !document.getElementById('rtabs').hidden && !sel()[0].dataset.rsec;
+        // une fiche ouverte depuis ailleurs allume l'onglet Fiches
+        clic('nav.tabs button[data-tab="calendrier"]'); gotoFiche('tomate');
+        ok = ok && sel().length===1 && sel()[0].dataset.rsec==='fiches';
+        return ok;
+      } finally {
+        showRtab('rotation');
+        clic('nav.tabs button[data-tab="'+d0.tab+'"]');
+        if (d0.tab==='regles' && d0.rtab) showRtab(d0.rtab);
+        navStack.length = 0; save.forEach(s=>navStack.push(s)); navBtn();
+      }
     });
     /* --- santé & calque de propagation --- */
     T('santé : données cohérentes (cibles, alliées, modes, portées)', ()=>{
@@ -6994,7 +7047,7 @@ function runSelfTest(){
    LIT un petit fichier public qui donne le numéro de la dernière version. Elle n'envoie rien.
    Au plus une fois par jour, désactivable dans Réglages → Terrain, jamais de mise à jour
    automatique : elle prévient, la personne décide. Hors connexion, l'échec est silencieux. */
-const APP_VERSION = '2026-12-19';
+const APP_VERSION = '2026-12-19.2';
 const MAJ_URL = 'https://fortafai-collab.github.io/mon-potager/version.json';
 const MAJ_KEY = 'potager.maj';      // clé à part : le format de « potager.v2 » ne bouge pas
 const MAJ_JOUR = 24*3600*1000;
