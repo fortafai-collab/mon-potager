@@ -1,5 +1,5 @@
 {
- "version": "2026-12-19.2",
+ "version": "2026-12-19.3",
  "url": "https://fortafai-collab.github.io/mon-potager/",
- "notes": "Fiches, Santé et Sauvages ont maintenant leur onglet dans la barre du haut."
+ "notes": "Calendrier : la récolte s'affiche enfin pour toutes les cultures. Aide : un onglet « Mes données » sur la sauvegarde."
 }

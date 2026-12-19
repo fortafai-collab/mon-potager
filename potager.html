@@ -797,6 +797,7 @@ footer.note{color:var(--muted); font-size:12.5px; margin-top:26px; border-top:1p
     <div class="htabs" id="htabs" role="tablist">
       <button class="on" data-hsec="0">🚀 Démarrer</button>
       <button data-hsec="10">👣 Pas à pas</button>
+      <button data-hsec="12">💾 Mes données</button>
       <button data-hsec="1">📅 Années</button>
       <button data-hsec="2">🖌 Peindre</button>
       <button data-hsec="3">🔍 Inspecter</button>
@@ -816,7 +817,7 @@ footer.note{color:var(--muted); font-size:12.5px; margin-top:26px; border-top:1p
       <li><b>Lisez l'onglet Analyse</b> : surfaces par culture et <b>alertes triées par gravité</b> — 🟥 risque fort, 🟧 rendement pénalisé, 🟨 conseil ; «&nbsp;voir&nbsp;» localise la case. Puis <b>🪄 Optimiser</b> réorganise vos légumes pour les réduire (mêmes proportions, Ctrl+Z pour revenir — et si rien de mieux n'existe, il le dit sans rien toucher).</li>
       <li><b>Inspectez une planche</b> (outil Inspecter) : historique de la case, <b>💡 suggestions classées</b>, <b>🩺 santé</b> (menaces, calque de propagation, fleurs alliées à peindre) et <b>🔁 double culture</b> (radis avant les tomates, mâche après les haricots — la planche produit deux fois).</li>
       <li><b>Suivez le 📆 Calendrier</b> : que semer / planter / récolter ce mois-ci d'après votre plan, avertissements gelées (réglez vos dates dans Réglages → Terrain), frise de l'année et <b>🛒 liste des achats</b>.</li>
-      <li><b>Vos données</b> : tout s'enregistre <b>localement</b>, automatiquement. Pensez à «&nbsp;sauvegarder dans un fichier&nbsp;» (pied de page) de temps en temps — et pour offrir l'application, donnez <code>potager.html</code> seul : elle démarre vierge.</li>
+      <li><b>Vos données</b> : tout s'enregistre automatiquement <b>dans ce navigateur, sur cet appareil</b> — nulle part ailleurs. Pensez à «&nbsp;sauvegarder dans un fichier&nbsp;» (tout en bas de la page) de temps en temps : c'est votre seule copie de secours. Tout est expliqué dans l'onglet <b>💾 Mes données</b>. Pour offrir l'application, donnez <code>potager.html</code> seul : elle démarre vierge.</li>
     </ol>
     <p class="hint">Chaque sujet a son onglet ci-dessus — l'onglet <b>👣 Pas à pas</b> refait ce parcours en copies d'écran. Et dans l'application, survolez n'importe quel bouton pour une explication.</p>
     </div>
@@ -1085,13 +1086,38 @@ footer.note{color:var(--muted); font-size:12.5px; margin-top:26px; border-top:1p
       <li><b>Souris</b> : <b>clic droit</b> n'importe quand = pipette (prend le légume de la case) · <b>maintenir-glisser</b> = peindre · <kbd>Ctrl</kbd>+<b>molette</b> = zoom sur le point visé · <b>clic-molette</b> ou <kbd>Alt</kbd>+glisser = déplacer la vue · avec l'outil <b>Inspecter</b>, un glisser déplace aussi la vue · <b>survoler une vignette</b> = loupe.</li>
       <li><b>Clavier</b> : <kbd>Ctrl</kbd>+<kbd>Z</kbd> = annuler (peinture, baguette, propositions, doubles cultures…) · <kbd>Échap</kbd> = fermer l'aide ou le calque de propagation.</li>
       <li><b>Boutons qui reviennent souvent</b> : <b>⊡</b> revoir tout le terrain · <b>🪄 Optimiser</b> réorganise ce que vous avez posé · <b>💡 Proposer</b> génère un plan (nouvelle combinaison à chaque clic) · <b>← Retour</b> (bas gauche) revient d'où vous venez après l'ouverture d'une fiche.</li>
-      <li><b>Mes données sont où ?</b> Dans votre navigateur uniquement (aucun serveur, aucun envoi sur internet — les photos et polices sont embarquées dans le fichier). Elles survivent au redémarrage, mais pas à un «&nbsp;nettoyage des données de site&nbsp;» : d'où la <b>sauvegarde fichier</b> du pied de page (format JSON, rechargeable sur n'importe quel PC).</li>
+      <li><b>Mes données sont où ?</b> Dans votre navigateur uniquement (aucun serveur, aucun envoi sur internet — les photos et polices sont embarquées dans le fichier). Elles survivent au redémarrage, mais pas à un «&nbsp;nettoyage des données de site&nbsp;» : d'où la <b>sauvegarde fichier</b> du pied de page (format JSON, rechargeable sur n'importe quel appareil). Le détail : onglet <b>💾 Mes données</b>.</li>
       <li><b>Partager l'application</b> : envoyez <code>potager.html</code> <i>seul</i> → elle démarre vierge pour le jardin de l'autre personne. Votre historique Excel vit dans <code>donnees-jardin.js</code>, à côté ; s'il manque, l'application fonctionne, simplement sans les années 2017-2026.</li>
       <li><b>Imprimer / exporter</b> : <b>PNG</b> = image du plan ; <b>PDF</b> = impression (choisir «&nbsp;Enregistrer au format PDF&nbsp;») — les couleurs sont préservées.</li>
       <li><b>Nouvelle version</b> : si l'appareil est connecté, l'application regarde <b>au plus une fois par jour</b> si une version plus récente existe, et l'annonce par un bandeau en bas de page. C'est son <b>seul</b> contact avec internet : elle lit un petit fichier, elle n'envoie rien de votre jardin. Pour vérifier tout de suite : bouton «&nbsp;vérifier s'il y a une nouvelle version&nbsp;», tout en bas de la page. Pour la rendre totalement muette : Réglages → 🗺 Terrain → décocher «&nbsp;Me prévenir des nouvelles versions&nbsp;». <b>Avant de remplacer votre fichier</b>, sauvegardez votre jardin (bas de page).</li>
       <li><b>Vérifier que tout va bien</b> : Réglages → 🗺 Terrain → <b>🧪 Lancer l'autotest</b> — plus de cent vérifications internes, sans aucun risque pour vos données (état sauvegardé puis restauré).</li>
       <li><b>Un souci, une bizarrerie ?</b> La plupart des réglages sont réversibles (Ctrl+Z, «&nbsp;Rétablir la version Excel&nbsp;», restauration des années supprimées dans Réglages → Terrain). En dernier recours : rechargez la page, rien ne se perd.</li>
     </ul>
+    </div>
+    <div class="hsec" data-hsec="12">
+    <h3>Où est enregistré mon jardin ?</h3>
+    <p><b>Dans votre navigateur, sur cet appareil.</b> Tout ce que vous dessinez (terrain, années, légumes ajoutés, réglages) s'enregistre tout seul, à chaque modification. Rien n'est envoyé sur internet : il n'existe ni compte, ni serveur, ni copie ailleurs.</p>
+    <h4 style="margin:12px 0 4px">Ce que cela veut dire</h4>
+    <ul>
+      <li><b>Chacun a son jardin.</b> Si vous donnez le lien ou le fichier à quelqu'un, il démarre avec un jardin vierge. Personne ne voit le jardin d'un autre, et personne ne peut l'écraser.</li>
+      <li><b>Un jardin par navigateur et par appareil.</b> Le téléphone et l'ordinateur ne se connaissent pas ; deux navigateurs sur le même ordinateur non plus (Chrome, Firefox, Edge…). Ouvrir l'application ailleurs, c'est retrouver un jardin vide — le vôtre n'a pas disparu, il est resté là où vous l'avez fait.</li>
+      <li><b>Le lien en ligne et le fichier téléchargé sont deux endroits différents.</b> Un jardin dessiné sur le site ne se retrouve pas dans le fichier ouvert depuis votre disque, et inversement. De même, un fichier <b>déplacé ou renommé</b> peut se présenter vide : gardez-le toujours au même endroit.</li>
+      <li><b>Il survit</b> à la fermeture du navigateur, à l'extinction de l'appareil et aux nouvelles versions de l'application.</li>
+    </ul>
+    <h4 style="margin:12px 0 4px">Ce qui peut le faire disparaître</h4>
+    <ul>
+      <li><b>Effacer les données de navigation</b> («&nbsp;cookies et données de site&nbsp;»), ou un logiciel de nettoyage qui le fait pour vous.</li>
+      <li><b>La navigation privée</b> : tout est oublié à la fermeture de la fenêtre.</li>
+      <li>Sur <b>iPhone et iPad</b>, le navigateur peut effacer de lui-même les données d'un site resté plusieurs semaines sans visite.</li>
+    </ul>
+    <h4 style="margin:12px 0 4px">Se protéger : la sauvegarde dans un fichier</h4>
+    <p>Tout en bas de la page, deux boutons :</p>
+    <ul>
+      <li><b>«&nbsp;sauvegarder dans un fichier&nbsp;»</b> télécharge <code>sauvegarde-potager.json</code>, qui contient tout votre jardin. Rangez-le où vous rangez vos documents. À refaire après chaque séance de travail importante — et <b>toujours avant</b> de nettoyer le navigateur ou de remplacer le fichier de l'application.</li>
+      <li><b>«&nbsp;recharger un fichier&nbsp;»</b> relit cette sauvegarde. Attention : elle <b>remplace</b> le jardin affiché.</li>
+    </ul>
+    <p><b>Passer d'un appareil à l'autre</b> (ou du site au fichier téléchargé) : sauvegardez dans un fichier sur le premier, envoyez-vous ce fichier, puis rechargez-le sur le second. C'est aussi la façon de <b>donner votre jardin</b> à quelqu'un — sinon, chacun garde le sien.</p>
+    <p class="hint">Le plan s'exporte aussi en image (<b>PNG</b>) ou en <b>PDF</b> depuis la barre d'outils : pratique à imprimer, mais ce ne sont pas des sauvegardes — on ne peut pas les recharger.</p>
     </div>
     <div class="hsec" data-hsec="11">
     <h3>Crédits des photos</h3>
@@ -1456,7 +1482,7 @@ const INFO = {
   salade:{semis:'févr.–sept. (échelonner)',plant:'3-4 sem. après semis',rec:'toute saison selon variété',exp:'mi-ombre l’été',sol:'frais',eau:'fréquent et léger',temp:'optimal 10-20 °C ; germe mal au-dessus de 25 °C',gel:'jeunes plants -2 °C ; variétés d’hiver -6 °C',esp:'25–30 cm',note:'Semer peu mais souvent (toutes les 3 semaines) pour éviter la montaison groupée.'},
   epinard:{semis:'févr.–avril puis août–sept.',rec:'6-8 sem. après semis',exp:'mi-ombre, craint la chaleur',sol:'frais, riche en azote',eau:'régulier (la sécheresse le fait monter)',temp:'optimal 10-18 °C',gel:'rustique : -8 °C',esp:'25 cm',note:'Culture de printemps et d’automne ; monte en graine dès les grosses chaleurs.'},
   chou:{semis:'mars–mai en pépinière',plant:'mai–juil.',rec:'automne-hiver',exp:'soleil',sol:'profond, riche, bien fumé',eau:'régulier',temp:'optimal 15-20 °C',gel:'cabus -5 °C ; Bruxelles et kale -10 à -15 °C',esp:'50–60 cm',note:'Filet anti-piéride conseillé ; butter légèrement pour stabiliser.'},
-  chou_fleur:{semis:'mars–juin',plant:'+6 semaines',rec:'selon variété',exp:'soleil doux',sol:'très riche',eau:'élevé, jamais sec',temp:'optimal 15-20 °C',gel:'-3 °C (pomme fragile)',esp:'60 cm',note:'Exigeant : le moindre stress (eau, azote) fait avorter la pomme.'},
+  chou_fleur:{semis:'mars–juin',plant:'+6 semaines',rec:'juil.–nov. selon variété',exp:'soleil doux',sol:'très riche',eau:'élevé, jamais sec',temp:'optimal 15-20 °C',gel:'-3 °C (pomme fragile)',esp:'60 cm',note:'Exigeant : le moindre stress (eau, azote) fait avorter la pomme.'},
   brocoli:{semis:'mars–juin',plant:'+5 semaines',rec:'été–automne',exp:'soleil',sol:'riche, frais',eau:'régulier',temp:'optimal 15-20 °C',gel:'-5 °C',esp:'50 cm',note:'Après la pomme centrale, les rejets latéraux donnent encore des semaines.'},
   chou_rave:{semis:'mars–juil.',rec:'8-10 sem. après semis',exp:'soleil',sol:'frais',eau:'régulier (sinon fibreux)',temp:'optimal 15-22 °C',gel:'-5 °C',esp:'30 cm',note:'Récolter jeune (6-8 cm) sinon il devient fibreux.'},
   celeri:{semis:'mars au chaud',plant:'mai',rec:'août–nov.',exp:'soleil',sol:'très frais',eau:'très élevé, suivi',temp:'optimal 15-21 °C',gel:'-2 °C',esp:'30 cm',note:'Blanchir les côtes en buttant ou en liant 15 jours avant récolte.'},
@@ -1497,7 +1523,7 @@ const INFO = {
   thym:{semis:'plants au printemps',rec:'toute l’année',exp:'plein soleil, sec',sol:'pauvre, drainé, calcaire',eau:'très faible (l’excès d’eau le tue)',temp:'optimal 15-30 °C',gel:'-12 °C en sol drainé',esp:'30 cm',note:'Tailler après floraison pour éviter le bois nu.'},
   romarin:{semis:'plants ou boutures',rec:'toute l’année',exp:'plein soleil',sol:'sec, drainé',eau:'très faible',temp:'optimal 15-30 °C',gel:'-10 °C selon variété',esp:'80 cm',note:'Arbuste pérenne : une taille légère après floraison le densifie.'},
   estragon:{semis:'éclats de touffe au printemps',rec:'mai–oct.',exp:'soleil',sol:'léger, drainé',eau:'modéré',temp:'optimal 15-25 °C',gel:'souche -10 °C avec paillage',esp:'40 cm',note:'Le vrai estragon français ne se sème pas, il se divise.'},
-  aneth:{semis:'avril–juil. en place',rec:'feuilles puis graines',exp:'soleil',sol:'léger',eau:'modéré',temp:'optimal 15-22 °C',gel:'jeune plant -2 °C',esp:'25 cm',note:'Ne se repique pas ; attire les syrphes, utiles contre les pucerons.'},
+  aneth:{semis:'avril–juil. en place',rec:'feuilles juin–sept., puis graines',exp:'soleil',sol:'léger',eau:'modéré',temp:'optimal 15-22 °C',gel:'jeune plant -2 °C',esp:'25 cm',note:'Ne se repique pas ; attire les syrphes, utiles contre les pucerons.'},
   sauge:{semis:'plants au printemps',rec:'toute l’année',exp:'plein soleil',sol:'drainé',eau:'faible',temp:'optimal 15-30 °C',gel:'-15 °C',esp:'50 cm',note:'Tailler au printemps ; grande amie des pollinisateurs.'},
   lavande:{semis:'plants au printemps ou automne',rec:'fleurs juil.',exp:'plein soleil',sol:'pauvre, calcaire, drainé',eau:'très faible',temp:'optimal 15-32 °C',gel:'-15 °C',esp:'60 cm',note:'Tailler après floraison sans toucher le vieux bois.'},
   fraise:{semis:'plants août–oct. (ou mars)',rec:'mai–oct. selon variété',exp:'soleil',sol:'riche en humus, paillé',eau:'régulier, surtout à la fructification',temp:'optimal 15-22 °C',gel:'plante -15 °C ; fleurs gélives à -2 °C',esp:'30 cm',note:'Renouveler les plants tous les 3-4 ans avec les stolons ; pailler contre la pourriture grise.'},
@@ -1518,7 +1544,7 @@ const INFO = {
   lin:{semis:'avril–mai en place, à la volée',rec:'fleurs juin–août',exp:'soleil',sol:'léger',eau:'modéré',temp:'facile',gel:'annuel',esp:'à la volée',note:'Le lin bleu semé en bordure des rangs de pommes de terre est la plantation traditionnelle contre le doryphore (tradition, non démontrée).'},
   alysse:{semis:'mars–juin en place ou en godets',rec:'fleurs mai–gelées (très longue floraison)',exp:'soleil ou mi-ombre',sol:'tout sol drainé',eau:'faible',temp:'très facile, se ressème',gel:'-5 °C (repart souvent)',esp:'20 cm',note:'La bordure à syrphes LA MIEUX DOCUMENTÉE ★ : des essais en salades et en vergers montrent plus de pontes de syrphes et moins de pucerons à proximité. En bordure des planches de salades et choux.'},
   sarrasin:{semis:'mai–août en place (fleurit en ~30 jours)',rec:'engrais vert : faucher à la floraison',exp:'soleil',sol:'tout sol, même pauvre',eau:'faible',temp:'gélif mais très rapide',gel:'gélif : 0 °C',esp:'à la volée',note:'Engrais vert étouffe-adventices ET bande fleurie à syrphes très efficace (essais ★ : 10-20 fois plus de syrphes que d’autres fleurs). Floraison éclair : parfait entre deux cultures.'},
-  consoude:{semis:'boutures de racine au printemps (préférer la « Bocking 14 », stérile)',rec:'3-4 coupes de feuilles/an',exp:'soleil ou mi-ombre',sol:'profond, frais',eau:'modéré',temp:'très rustique',gel:'souche -20 °C',esp:'60 cm, en bordure',note:'L’usine à potasse du jardin : purin et paillis de feuilles riches en K documentés (tomates, courges) ; très mellifère. Racines profondes : elle remonte les minéraux. À installer une fois pour toutes en bordure.'},
+  consoude:{semis:'boutures de racine au printemps (préférer la « Bocking 14 », stérile)',rec:'3-4 coupes de feuilles/an, mai–sept.',exp:'soleil ou mi-ombre',sol:'profond, frais',eau:'modéré',temp:'très rustique',gel:'souche -20 °C',esp:'60 cm, en bordure',note:'L’usine à potasse du jardin : purin et paillis de feuilles riches en K documentés (tomates, courges) ; très mellifère. Racines profondes : elle remonte les minéraux. À installer une fois pour toutes en bordure.'},
   ortie:{semis:'laisser un coin sauvage (ou éclats de rhizomes)',rec:'purin : jeunes pousses avril–juin',exp:'soleil ou mi-ombre',sol:'riche, frais',eau:'modéré',temp:'très rustique',gel:'souche -25 °C',esp:'un coin dédié, contenue',note:'Purin d’ortie riche en azote (composition documentée) : fertilisant et stimulant classique. Un coin d’orties héberge tôt en saison les pucerons de l’ortie — garde-manger qui FIXE coccinelles et syrphes avant l’arrivée des ravageurs au potager (bien étayé).'},
   pyrethre:{semis:'plants ou semis de printemps',rec:'fleurs juin–août',exp:'plein soleil',sol:'drainé, calcaire accepté',eau:'faible',temp:'sobre',gel:'-10 à -15 °C',esp:'40 cm',note:'LA fleur insecticide : ses capitules contiennent les pyréthrines, base de l’insecticide biologique du commerce (documenté). En bordure, effet répulsif relevant de la tradition — l’extrait, lui, est redoutable et non sélectif : à réserver aux vrais débordements.'},
   achillee:{semis:'plants ou semis de printemps',rec:'fleurs juin–sept.',exp:'soleil',sol:'tout sol, même sec',eau:'faible',temp:'très rustique',gel:'souche -20 °C',esp:'40 cm',note:'Ombellifère des bordures : ses fleurs plates nourrissent syrphes, chrysopes et micro-guêpes (tradition solide). Increvable en sol pauvre et sec.'},
@@ -1561,7 +1587,7 @@ const INFO = {
   verveine_cit:{semis:'plants au printemps',rec:'juin–oct.',exp:'plein soleil',sol:'drainé',eau:'modéré',temp:'croissance 18-28 °C',gel:'-5 °C : pailler fort ou hiverner en pot',esp:'60 cm',note:'La reine des tisanes ; rabattre et pailler la souche, elle repart tard au printemps.'},
   stevia:{semis:'plants mai',rec:'feuilles été (avant floraison = plus sucrées)',exp:'soleil doux',sol:'léger, frais',eau:'régulier sans excès',temp:'croissance 20-28 °C',gel:'gélive : hiverner la potée à 10 °C',esp:'40 cm',note:'Feuilles au pouvoir sucrant ×30 ; sécher pour l’hiver.'},
   laurier:{semis:'plants',rec:'feuilles toute l’année',exp:'soleil',sol:'tout sol drainé',eau:'faible',temp:'optimal 15-28 °C',gel:'-10 °C (jeunes sujets à abriter)',esp:'2 m (se taille très bien)',note:'Un seul arbuste suffit pour toute une vie de pot-au-feu.'},
-  origan:{semis:'avril–mai ou plants',rec:'à la floraison (parfum maximal)',exp:'plein soleil',sol:'sec, calcaire',eau:'très faible',temp:'optimal 15-28 °C',gel:'souche -15 °C',esp:'30 cm',note:'Sécher les sommités fleuries tête en bas ; très mellifère.'},
+  origan:{semis:'avril–mai ou plants',rec:'juil.–août, à la floraison (parfum maximal)',exp:'plein soleil',sol:'sec, calcaire',eau:'très faible',temp:'optimal 15-28 °C',gel:'souche -15 °C',esp:'30 cm',note:'Sécher les sommités fleuries tête en bas ; très mellifère.'},
   ciboule:{semis:'mars–juil.',rec:'toute l’année',exp:'soleil',sol:'frais',eau:'modéré',temp:'optimal 12-25 °C',gel:'rustique : -15 °C',esp:'15 cm',note:'Comme un oignon-tige perpétuel ; diviser la touffe tous les 2-3 ans.'},
   ail_des_ours:{semis:'bulbes ou plants à l’automne, mi-ombre',rec:'feuilles mars–mai (avant floraison)',exp:'ombre, sous-bois',sol:'frais, humifère',eau:'élevé au printemps',temp:'végète l’été (dormance)',gel:'très rustique : -20 °C',esp:'20 cm',note:'Tapissant en sous-bois ; disparaît l’été, c’est normal. Pesto remarquable.'},
   coriandre_viet:{semis:'boutures (très facile dans l’eau)',plant:'mai, serre ou potée',rec:'toute la belle saison',exp:'mi-ombre chaude',sol:'riche, humide',eau:'élevé',temp:'croissance 20-30 °C',gel:'gélive : hiverner à 10 °C',esp:'30 cm',note:'Le rau răm vietnamien : goût de coriandre sans jamais monter en graines.'},
@@ -3102,26 +3128,61 @@ function genProposalClean(fromYear, targetYear, opts){
    l'hiver). Une seule source de vérité : modifier une fiche met le calendrier à jour. */
 const MOIS_C = ['janv.','févr.','mars','avril','mai','juin','juil.','août','sept.','oct.','nov.','déc.'];
 const MOIS_L = ['janvier','février','mars','avril','mai','juin','juillet','août','septembre','octobre','novembre','décembre'];
-function monthsInText(txt){
+/* Les fiches ne parlent pas qu'en mois. Trois autres façons de dire une période, sans
+   lesquelles la culture n'avait JAMAIS de récolte au calendrier :
+   - une SAISON (« automne-hiver », « été ») : printemps = mars–mai, été = juin–août,
+     automne = sept.–nov., hiver = déc.–févr. ;
+   - « …–gelées » (« juil.–gelées ») : jusqu'au mois des premières gelées RÉGLÉ par le jardinier ;
+   - un DÉLAI après le semis (« 6-8 sem. après semis », « +6 semaines ») : voir relMonths.
+   mode 'rec' (récolte) : saisons et gelées comptent comme des mois. Sinon (semis, plantation)
+   la saison n'est qu'un REPLI quand aucun mois n'est écrit — « bulbilles févr.–avril (blanc :
+   automne) » doit rester févr.–avril. */
+const SAISONS = [[/printemps/g,[3,5]], [/(?:^|[^a-zà-ÿ])été(?![a-zà-ÿ])/g,[6,8]], [/automne/g,[9,11]], [/hiver/g,[12,2]]];
+function monthsInText(txt, mode){
   if (!txt) return null;
   const t = (' '+txt+' ').toLowerCase();
   if (/toute l.ann|toute saison|toute l’année/.test(t)) return [1,12];
   if (/toute la belle saison/.test(t)) return [4,10];
   const pats = [[/janv/g,1],[/f[ée]vr/g,2],[/\bmars\b/g,3],[/avril/g,4],[/\bmai\b/g,5],[/juin/g,6],
                 [/juil/g,7],[/ao[ûu]t/g,8],[/sept/g,9],[/\boct/g,10],[/\bnov/g,11],[/d[ée]c\./g,12]];
-  const occ = [];
-  for (const [re,m] of pats){ let x; re.lastIndex = 0; while ((x = re.exec(t))) occ.push([x.index, m]); }
+  const occ = [];     // [position dans le texte, premier mois, dernier mois]
+  for (const [re,m] of pats){ let x; re.lastIndex = 0; while ((x = re.exec(t))) occ.push([x.index, m, m]); }
+  const sais = [];
+  for (const [re,rg] of SAISONS){ let x; re.lastIndex = 0; while ((x = re.exec(t))) sais.push([x.index, rg[0], rg[1]]); }
+  sais.sort((a,b)=>a[0]-b[0]);
+  if (mode==='rec'){
+    occ.push(...sais);
+    // « juil.–gelées » : la récolte dure jusqu'aux premières gelées du jardin (réglage Terrain)
+    const g = /[–-]\s*(?:les |aux )?(?:premières )?gelées/.exec(t);
+    if (g){ const m = Math.floor(STATE.config.gel.au); occ.push([g.index, m, m]); }
+  } else if (!occ.length && sais.length) occ.push(sais[0]);   // repli : la première saison citée
   if (!occ.length) return null;
   occ.sort((a,b)=>a[0]-b[0]);
-  return [occ[0][1], occ[occ.length-1][1]];
+  return [occ[0][1], occ[occ.length-1][2]];
+}
+// « 6-8 sem. après semis », « 3-4 mois », « +6 semaines » : une période calculée depuis une
+// autre (base = les mois de semis). Début = début du semis + délai court, fin = fin + délai long.
+function relMonths(txt, base){
+  if (!txt || !base) return null;
+  const x = /(\d+)(?:\s*[-–à]\s*(\d+))?\s*(semaines?|sem\.?|mois)/.exec(String(txt).toLowerCase());
+  if (!x) return null;
+  const u = x[3]==='mois' ? 1 : 1/4.35;
+  const a = Math.max(1, Math.round(x[1]*u)), b = Math.max(a, Math.round((x[2]||x[1])*u));
+  if (((base[1]-base[0]+12)%12) + (b-a) >= 11) return [1,12];    // fait le tour de l'année
+  const w = m=>((m-1)%12+12)%12+1;
+  return [w(base[0]+a), w(base[1]+b)];
 }
 // m est-il dans la plage [a,b] ? (gère l'enjambement de l'hiver : oct.–mars)
 function monthIn(m, rg){ return !!rg && (rg[0]<=rg[1] ? (m>=rg[0] && m<=rg[1]) : (m>=rg[0] || m<=rg[1])); }
 const CAL_CACHE = {};
 function cropCal(k){
-  if (CAL_CACHE[k]) return CAL_CACHE[k];
+  // la date des premières gelées entre dans le calcul (« juil.–gelées ») : elle fait partie de la clé
+  const ck = k+'|'+STATE.config.gel.au;
+  if (CAL_CACHE[ck]) return CAL_CACHE[ck];
   const inf = cropInfo(k) || {};
-  return CAL_CACHE[k] = {s:monthsInText(inf.semis), p:monthsInText(inf.plant), r:monthsInText(inf.rec)};
+  const s = monthsInText(inf.semis);
+  return CAL_CACHE[ck] = {s, p:monthsInText(inf.plant) || relMonths(inf.plant, s),
+                         r:monthsInText(inf.rec, 'rec') || relMonths(inf.rec, s)};
 }
 // gélive ? (d'après la fiche : « gélif », « gélive », « aucune résistance »)
 function isGelif(k){ return /gélif|gélive|aucune résistance/.test((cropInfo(k)||{}).gel||''); }
@@ -4684,7 +4745,7 @@ function renderTerrain(){
   html += '<label class="trow" style="margin-top:10px;cursor:pointer" title="Connecté, l’application lit au plus une fois par jour un petit fichier en ligne. Elle n’envoie rien.">'
     + '<input type="checkbox" id="maj-auto"'+(majPrefs().off ? '' : ' checked')+'>&nbsp;Me prévenir des nouvelles versions</label>'
     + '<p class="hint" style="margin-top:2px">Version installée : <b>'+esc(APP_VERSION)+'</b>. Seul contact de l’application avec internet ; rien n’est envoyé.</p>';
-  html += '<div class="btnrow" style="margin-top:10px"><button class="action" id="btn-selftest">🧪 Lancer l’autotest (132 vérifications)</button></div>';
+  html += '<div class="btnrow" style="margin-top:10px"><button class="action" id="btn-selftest">🧪 Lancer l’autotest (133 vérifications)</button></div>';
   html += '<div class="btnrow" style="margin-top:10px">'
     + '<button class="action danger" id="btn-clear-terrain">Vider le terrain (planches)</button>'
     + '<button class="action danger" id="btn-blank-all">Tout vider — repartir de zéro</button>'
@@ -5851,7 +5912,7 @@ function santeChipsHTML(k, pos, max){
 }
 
 /* ================= Autotest intégré =================
-   132 vérifications : cohérence des données, géométrie, moteur de proposition,
+   133 vérifications : cohérence des données, géométrie, moteur de proposition,
    chaque type d'alerte sur des scénarios fabriqués, état/sauvegarde, rendu.
    Tout l'état est sauvegardé avant et restauré après : lancer l'autotest est sans risque. */
 function runSelfTest(){
@@ -6273,8 +6334,12 @@ function runSelfTest(){
     T('aide : chaque onglet a son panneau (et un seul)', ()=>{
       const tabs = [...document.querySelectorAll('#htabs button')].map(b=>b.dataset.hsec);
       const secs = [...document.querySelectorAll('.helpcard .hsec')].map(s=>s.dataset.hsec);
-      return tabs.length===12 && tabs.length===secs.length
-        && tabs.every(t=>secs.filter(s=>s===t).length===1);
+      // l'onglet « Mes données » dit l'essentiel : où c'est rangé, que chacun a le sien, comment se protéger
+      const don = document.querySelector('.helpcard .hsec[data-hsec="12"]').textContent;
+      return tabs.length===13 && tabs.length===secs.length
+        && tabs.every(t=>secs.filter(s=>s===t).length===1) && tabs.indexOf('12')===2
+        && /dans votre navigateur, sur cet appareil/i.test(don) && /Chacun a son jardin/.test(don)
+        && /navigation privée/.test(don) && /sauvegarder dans un fichier/.test(don) && /recharger un fichier/.test(don);
     });
     T('crédits : chaque photo embarquée a son fichier d’origine et sa licence', ()=>{
       const manque = [];
@@ -6343,6 +6408,30 @@ function runSelfTest(){
         && /autotest/i.test(raccourcis.innerHTML) && /risque fort/.test(alertes.innerHTML);
     });
     /* --- calendrier, successions, gel, achats --- */
+    T('calendrier : saisons, « –gelées » et délais après semis donnent bien une récolte', ()=>{
+      const eq = (r, a, b)=>!!r && r[0]===a && r[1]===b, au = STATE.config.gel.au;
+      try{
+        STATE.config.gel.au = 10.5;
+        const ok = eq(monthsInText('automne-hiver','rec'), 9, 2) && eq(monthsInText('été–automne','rec'), 6, 11)
+          && eq(monthsInText('juil.–gelées','rec'), 7, 10) && eq(monthsInText('oct.–hiver','rec'), 10, 2)
+          && eq(monthsInText('juil.–nov. selon variété','rec'), 7, 11)        // « variété » n'est pas « été »
+          && eq(monthsInText('nov.–déc. (après que le feuillage a gelé)','rec'), 11, 12)
+          && eq(monthsInText('bulbilles févr.–avril (blanc : automne)'), 2, 4)  // semis : les mois priment
+          && eq(monthsInText('plants racinés hiver'), 12, 2) && monthsInText('plants')===null
+          && eq(relMonths('3-5 semaines !', [2,9]), 3, 10) && eq(relMonths('3-4 mois après semis', [3,7]), 6, 11)
+          && eq(relMonths('+6 semaines', [3,6]), 4, 7) && eq(relMonths('6 semaines', [1,12]), 1, 12)
+          && relMonths('3-4 coupes de feuilles/an', [3,5])===null && relMonths('4 semaines', null)===null;
+        STATE.config.gel.au = 11;
+        const suit = eq(cropCal('poiree').r, 7, 11);      // la récolte suit le réglage des gelées
+        STATE.config.gel.au = 10.5;
+        // plus aucune culture récoltable sans récolte au calendrier (hors engrais verts, qu'on fauche,
+        // et avocatier, dont la fiche dit elle-même que les fruits sont improbables)
+        const sans = Object.keys(CROPS).filter(k=>k!=='inconnu' && CROPS[k].f!=='autre' && cropInfo(k)
+          && !cropCal(k).r && !/faucher|improbable/.test(cropInfo(k).rec||''));
+        if (sans.length) throw new Error('sans récolte lisible : '+sans.join(', '));
+        return ok && suit && eq(cropCal('radis').r, 3, 10) && eq(cropCal('chou').r, 9, 2) && eq(cropCal('poiree').r, 7, 10);
+      } finally { STATE.config.gel.au = au; }
+    });
     T('calendrier : mois lus dans les fiches (plages, hivernage, plantation)', ()=>{
       const t1 = monthsInText('juin–sept.');
       const t2 = monthsInText('oct.–mars');
@@ -7047,7 +7136,7 @@ function runSelfTest(){
    LIT un petit fichier public qui donne le numéro de la dernière version. Elle n'envoie rien.
    Au plus une fois par jour, désactivable dans Réglages → Terrain, jamais de mise à jour
    automatique : elle prévient, la personne décide. Hors connexion, l'échec est silencieux. */
-const APP_VERSION = '2026-12-19.2';
+const APP_VERSION = '2026-12-19.3';
 const MAJ_URL = 'https://fortafai-collab.github.io/mon-potager/version.json';
 const MAJ_KEY = 'potager.maj';      // clé à part : le format de « potager.v2 » ne bouge pas
 const MAJ_JOUR = 24*3600*1000;
