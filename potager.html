@@ -368,6 +368,33 @@ kbd{font:600 11.5px var(--font-body); background:var(--bg); border:1px solid var
 .gantt .gkey .gk{display:inline-flex; align-items:center; gap:6px; white-space:nowrap}
 .gantt .gkey .gc{display:inline-block; width:30px; height:18px; min-height:0; flex:none; border:1px solid var(--line); border-radius:4px}
 .gantt .gkey .gfrost{color:#3a79c9; font-weight:700}
+.calpdf{margin-left:10px; padding:3px 10px; font-size:12px; font-weight:600; vertical-align:middle}
+/* Impression du calendrier : deux feuilles possibles, choisies par une classe posée sur <body>
+   le temps de l'impression — « print-cal » = la frise seule, en paysage ; « print-achats » = la
+   liste des achats seule, en portrait. Dans la page, les blocs de la frise portent la classe
+   .pc, ceux des achats .pa ; le titre (h2) reste dans les deux. L'orientation de la feuille
+   est donnée par une règle @page ajoutée puis retirée par calPrintOn / calPrintOff. */
+@media print{
+  body.print-cal #tab-calendrier > div > *:not(h2):not(.pc),
+  body.print-achats #tab-calendrier > div > *:not(h2):not(.pa){display:none!important}
+  body.print-cal #tab-calendrier > div, body.print-achats #tab-calendrier > div{max-width:none!important}
+  body.print-cal .calpdf, body.print-achats .calpdf, body.print-achats #cal-achats .btnrow,
+  body.print-cal .toast, body.print-achats .toast, body.print-cal header.app, body.print-achats header.app{display:none!important}
+  body.print-cal #tab-calendrier h2, body.print-achats #tab-calendrier h2{margin:0 0 2px; font-size:17px}
+  /* la frise doit tenir sur UNE page paysage pour un potager courant (une trentaine de cultures) :
+     on retire ce qui ne sert qu'à l'écran et on resserre les rangs */
+  body.print-cal #tab-calendrier h3.pc, body.print-cal #tab-calendrier p.hint.pc:not(#cal-gelnote){display:none!important}
+  body.print-cal #cal-gelnote{font-size:10.5px; margin:0 0 4px!important}
+  body.print-cal .gantt{font-size:9.5px; border-radius:0}
+  body.print-cal .gantt > div{padding:1px 4px}
+  body.print-cal .gantt .gc{min-height:15px; padding:0}
+  body.print-cal .gantt .gn img{width:13px; height:13px; border-radius:3px}
+  body.print-cal .gantt .glegend.gkey{padding:3px 6px; font-size:10px}
+  body.print-cal .gantt .gkey .gc{width:24px; height:12px}
+  body.print-achats .achats{max-width:none; display:grid; grid-template-columns:1fr 1fr; gap:5px 14px}
+  body.print-achats .achats .ar{break-inside:avoid}
+  body.print-achats .achats .ar::before{content:"☐"; font-size:17px; line-height:1}
+}
 /* liste des achats */
 .achats{display:flex; flex-direction:column; gap:4px; max-width:560px}
 .achats .ar{display:flex; align-items:center; gap:8px; background:var(--surface); border:1px solid var(--line); border-radius:10px; padding:5px 10px 5px 6px; font-size:13px}
@@ -764,15 +791,17 @@ footer.note{color:var(--muted); font-size:12.5px; margin-top:26px; border-top:1p
 <section id="tab-calendrier" hidden>
   <div style="max-width:980px">
     <h2 style="margin-top:14px">📆 Calendrier de l'année <span id="cal-year"></span></h2>
-    <p class="hint" id="cal-gelnote" style="margin:0 0 6px"></p>
+    <p class="hint pc" id="cal-gelnote" style="margin:0 0 6px"></p>
     <div class="htabs" id="cal-months" role="tablist"></div>
     <div id="cal-tasks"></div>
-    <h3 style="margin-top:20px">Vue d'ensemble — semis, plantations, récoltes de votre plan</h3>
-    <p class="hint" style="margin:0 0 6px">D'après les fiches culture et <b>votre plan</b> (cultures principales + doubles cultures). ❄ = mois à risque de gel chez vous.</p>
-    <div id="cal-gantt"></div>
-    <h3 style="margin-top:20px">🛒 À acheter pour ce plan</h3>
-    <p class="hint" style="margin:0 0 6px">Estimé d'après les surfaces peintes et l'espacement de chaque légume. Les pérennes déjà en place ne sont pas comptées.</p>
-    <div id="cal-achats"></div>
+    <h3 class="pc" style="margin-top:20px">Vue d'ensemble — semis, plantations, récoltes de votre plan
+      <button class="action calpdf" id="btn-cal-pdf" title="Imprime la frise de l'année, ou l'enregistre en PDF, sur une page en paysage">🖨 Imprimer / PDF (paysage)</button></h3>
+    <p class="hint pc" style="margin:0 0 6px">D'après les fiches culture et <b>votre plan</b> (cultures principales + doubles cultures). ❄ = mois à risque de gel chez vous.</p>
+    <div id="cal-gantt" class="pc"></div>
+    <h3 class="pa" style="margin-top:20px">🛒 À acheter pour ce plan
+      <button class="action calpdf" id="btn-achats-pdf" title="Imprime la liste des achats, ou l'enregistre en PDF, avec une case à cocher par ligne">🖨 Imprimer / PDF</button></h3>
+    <p class="hint pa" style="margin:0 0 6px">Estimé d'après les surfaces peintes et l'espacement de chaque légume. Les pérennes déjà en place ne sont pas comptées.</p>
+    <div id="cal-achats" class="pa"></div>
   </div>
 </section>
 
@@ -3448,6 +3477,28 @@ function ganttHTML(y){
   h += '<div class="glegend">Détails et nuances : la fiche de chaque culture.</div></div>';
   return h;
 }
+// Impression du calendrier : mode 'cal' (frise, paysage) ou 'achats' (liste, portrait).
+// calPrintOn pose la classe et la règle @page, calPrintOff les retire ; l'impression du PLAN
+// (bouton PDF de la barre d'outils) n'est donc jamais touchée.
+function calPrintOff(){
+  document.body.classList.remove('print-cal', 'print-achats');
+  const st = document.getElementById('print-page'); if (st) st.remove();
+}
+function calPrintOn(mode){
+  calPrintOff();
+  const st = document.createElement('style');
+  st.id = 'print-page';
+  st.textContent = '@page{size:'+(mode==='cal' ? 'landscape' : 'portrait')+'; margin:10mm}';
+  document.head.appendChild(st);
+  document.body.classList.add('print-'+mode);
+}
+function printCal(mode){
+  renderCalendrier();                     // toujours à jour du plan affiché
+  calPrintOn(mode);
+  const fin = ()=>{ window.removeEventListener('afterprint', fin); calPrintOff(); };
+  window.addEventListener('afterprint', fin);
+  window.print();
+}
 // badge « tâches ce mois-ci » sur l'onglet (année affichée, mois réel)
 function renderCalBadge(){
   const b = document.getElementById('cal-badge');
@@ -4745,7 +4796,7 @@ function renderTerrain(){
   html += '<label class="trow" style="margin-top:10px;cursor:pointer" title="Connecté, l’application lit au plus une fois par jour un petit fichier en ligne. Elle n’envoie rien.">'
     + '<input type="checkbox" id="maj-auto"'+(majPrefs().off ? '' : ' checked')+'>&nbsp;Me prévenir des nouvelles versions</label>'
     + '<p class="hint" style="margin-top:2px">Version installée : <b>'+esc(APP_VERSION)+'</b>. Seul contact de l’application avec internet ; rien n’est envoyé.</p>';
-  html += '<div class="btnrow" style="margin-top:10px"><button class="action" id="btn-selftest">🧪 Lancer l’autotest (133 vérifications)</button></div>';
+  html += '<div class="btnrow" style="margin-top:10px"><button class="action" id="btn-selftest">🧪 Lancer l’autotest (134 vérifications)</button></div>';
   html += '<div class="btnrow" style="margin-top:10px">'
     + '<button class="action danger" id="btn-clear-terrain">Vider le terrain (planches)</button>'
     + '<button class="action danger" id="btn-blank-all">Tout vider — repartir de zéro</button>'
@@ -5618,6 +5669,8 @@ gridbox.addEventListener('pointercancel', endPan);
 gridbox.addEventListener('auxclick', e=>{ if (e.button===1) e.preventDefault(); });   // pas d'autoscroll navigateur
 document.getElementById('btn-png').addEventListener('click', exportPNG);
 document.getElementById('btn-print').addEventListener('click', ()=>window.print());
+document.getElementById('btn-cal-pdf').addEventListener('click', ()=>printCal('cal'));
+document.getElementById('btn-achats-pdf').addEventListener('click', ()=>printCal('achats'));
 document.getElementById('btn-help').addEventListener('click', ()=>{ document.getElementById('helpbox').hidden = false; });
 // onglets de l'aide : montrer le panneau choisi, cacher les autres
 document.getElementById('htabs').addEventListener('click', e=>{
@@ -5912,7 +5965,7 @@ function santeChipsHTML(k, pos, max){
 }
 
 /* ================= Autotest intégré =================
-   133 vérifications : cohérence des données, géométrie, moteur de proposition,
+   134 vérifications : cohérence des données, géométrie, moteur de proposition,
    chaque type d'alerte sur des scénarios fabriqués, état/sauvegarde, rendu.
    Tout l'état est sauvegardé avant et restauré après : lancer l'autotest est sans risque. */
 function runSelfTest(){
@@ -6408,6 +6461,25 @@ function runSelfTest(){
         && /autotest/i.test(raccourcis.innerHTML) && /risque fort/.test(alertes.innerHTML);
     });
     /* --- calendrier, successions, gel, achats --- */
+    T('calendrier : impression — frise en paysage, achats en portrait, rien ne reste après', ()=>{
+      const page = ()=>{ const s = document.getElementById('print-page'); return s ? s.textContent : ''; };
+      const cl = document.body.classList;
+      try{
+        calPrintOn('cal');
+        const a = cl.contains('print-cal') && !cl.contains('print-achats') && /size:landscape/.test(page());
+        calPrintOn('achats');
+        const b = cl.contains('print-achats') && !cl.contains('print-cal') && /size:portrait/.test(page())
+          && document.querySelectorAll('#print-page').length===1;
+        calPrintOff();
+        const c = !cl.contains('print-cal') && !cl.contains('print-achats') && !document.getElementById('print-page');
+        // chaque bloc de la page appartient à une feuille : la frise (.pc) ou les achats (.pa)
+        const q = s=>document.querySelector(s);
+        const d = q('#btn-cal-pdf') && q('#btn-achats-pdf') && q('#cal-gantt').classList.contains('pc')
+          && q('#cal-achats').classList.contains('pa') && !q('#cal-tasks').classList.contains('pc')
+          && !q('#cal-months').classList.contains('pc') && !q('#cal-gantt').classList.contains('pa');
+        return a && b && c && d;
+      } finally { calPrintOff(); }
+    });
     T('calendrier : saisons, « –gelées » et délais après semis donnent bien une récolte', ()=>{
       const eq = (r, a, b)=>!!r && r[0]===a && r[1]===b, au = STATE.config.gel.au;
       try{
@@ -7136,7 +7208,7 @@ function runSelfTest(){
    LIT un petit fichier public qui donne le numéro de la dernière version. Elle n'envoie rien.
    Au plus une fois par jour, désactivable dans Réglages → Terrain, jamais de mise à jour
    automatique : elle prévient, la personne décide. Hors connexion, l'échec est silencieux. */
-const APP_VERSION = '2026-12-19.3';
+const APP_VERSION = '2026-12-19.4';
 const MAJ_URL = 'https://fortafai-collab.github.io/mon-potager/version.json';
 const MAJ_KEY = 'potager.maj';      // clé à part : le format de « potager.v2 » ne bouge pas
 const MAJ_JOUR = 24*3600*1000;

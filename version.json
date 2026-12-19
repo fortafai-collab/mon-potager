@@ -1,5 +1,5 @@
 {
- "version": "2026-12-19.3",
+ "version": "2026-12-19.4",
  "url": "https://fortafai-collab.github.io/mon-potager/",
- "notes": "Calendrier : la récolte s'affiche enfin pour toutes les cultures. Aide : un onglet « Mes données » sur la sauvegarde."
+ "notes": "Calendrier : la frise de l'année et la liste des achats s'impriment ou s'enregistrent en PDF."
 }
