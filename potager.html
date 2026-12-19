@@ -781,6 +781,8 @@ footer.note{color:var(--muted); font-size:12.5px; margin-top:26px; border-top:1p
   <button class="action" id="btn-backup" style="padding:2px 8px;font-size:12px" title="Télécharge un fichier JSON contenant terrain, années et légumes perso — pour transférer ou archiver">sauvegarder dans un fichier</button>
   <button class="action" id="btn-restore" style="padding:2px 8px;font-size:12px" title="Recharge une sauvegarde JSON (remplace les données actuelles)">recharger un fichier</button>
   <input type="file" id="file-restore" accept=".json" hidden>
+  <button class="action" id="btn-maj" style="padding:2px 8px;font-size:12px" title="Demande tout de suite au site s'il existe une version plus récente (connexion nécessaire). Rien n'est envoyé.">vérifier s'il y a une nouvelle version</button>
+  <span id="foot-version"></span>
 </footer>
 <div class="hoverpop" id="hoverpop" hidden></div>
 <button id="btn-navback" class="navback" hidden>← Retour</button>
@@ -1085,7 +1087,7 @@ footer.note{color:var(--muted); font-size:12.5px; margin-top:26px; border-top:1p
       <li><b>Mes données sont où ?</b> Dans votre navigateur uniquement (aucun serveur, aucun envoi sur internet — les photos et polices sont embarquées dans le fichier). Elles survivent au redémarrage, mais pas à un «&nbsp;nettoyage des données de site&nbsp;» : d'où la <b>sauvegarde fichier</b> du pied de page (format JSON, rechargeable sur n'importe quel PC).</li>
       <li><b>Partager l'application</b> : envoyez <code>potager.html</code> <i>seul</i> → elle démarre vierge pour le jardin de l'autre personne. Votre historique Excel vit dans <code>donnees-jardin.js</code>, à côté ; s'il manque, l'application fonctionne, simplement sans les années 2017-2026.</li>
       <li><b>Imprimer / exporter</b> : <b>PNG</b> = image du plan ; <b>PDF</b> = impression (choisir «&nbsp;Enregistrer au format PDF&nbsp;») — les couleurs sont préservées.</li>
-      <li><b>Nouvelle version</b> : si l'appareil est connecté, l'application regarde <b>au plus une fois par jour</b> si une version plus récente existe, et l'annonce par un bandeau en bas de page. C'est son <b>seul</b> contact avec internet : elle lit un petit fichier, elle n'envoie rien de votre jardin. Pour la rendre totalement muette : Réglages → 🗺 Terrain → décocher «&nbsp;Me prévenir des nouvelles versions&nbsp;». <b>Avant de remplacer votre fichier</b>, sauvegardez votre jardin (bas de page).</li>
+      <li><b>Nouvelle version</b> : si l'appareil est connecté, l'application regarde <b>au plus une fois par jour</b> si une version plus récente existe, et l'annonce par un bandeau en bas de page. C'est son <b>seul</b> contact avec internet : elle lit un petit fichier, elle n'envoie rien de votre jardin. Pour vérifier tout de suite : bouton «&nbsp;vérifier s'il y a une nouvelle version&nbsp;», tout en bas de la page. Pour la rendre totalement muette : Réglages → 🗺 Terrain → décocher «&nbsp;Me prévenir des nouvelles versions&nbsp;». <b>Avant de remplacer votre fichier</b>, sauvegardez votre jardin (bas de page).</li>
       <li><b>Vérifier que tout va bien</b> : Réglages → 🗺 Terrain → <b>🧪 Lancer l'autotest</b> — plus de cent vérifications internes, sans aucun risque pour vos données (état sauvegardé puis restauré).</li>
       <li><b>Un souci, une bizarrerie ?</b> La plupart des réglages sont réversibles (Ctrl+Z, «&nbsp;Rétablir la version Excel&nbsp;», restauration des années supprimées dans Réglages → Terrain). En dernier recours : rechargez la page, rien ne se perd.</li>
     </ul>
@@ -4681,7 +4683,7 @@ function renderTerrain(){
   html += '<label class="trow" style="margin-top:10px;cursor:pointer" title="Connecté, l’application lit au plus une fois par jour un petit fichier en ligne. Elle n’envoie rien.">'
     + '<input type="checkbox" id="maj-auto"'+(majPrefs().off ? '' : ' checked')+'>&nbsp;Me prévenir des nouvelles versions</label>'
     + '<p class="hint" style="margin-top:2px">Version installée : <b>'+esc(APP_VERSION)+'</b>. Seul contact de l’application avec internet ; rien n’est envoyé.</p>';
-  html += '<div class="btnrow" style="margin-top:10px"><button class="action" id="btn-selftest">🧪 Lancer l’autotest (130 vérifications)</button></div>';
+  html += '<div class="btnrow" style="margin-top:10px"><button class="action" id="btn-selftest">🧪 Lancer l’autotest (131 vérifications)</button></div>';
   html += '<div class="btnrow" style="margin-top:10px">'
     + '<button class="action danger" id="btn-clear-terrain">Vider le terrain (planches)</button>'
     + '<button class="action danger" id="btn-blank-all">Tout vider — repartir de zéro</button>'
@@ -5826,7 +5828,7 @@ function santeChipsHTML(k, pos, max){
 }
 
 /* ================= Autotest intégré =================
-   130 vérifications : cohérence des données, géométrie, moteur de proposition,
+   131 vérifications : cohérence des données, géométrie, moteur de proposition,
    chaque type d'alerte sur des scénarios fabriqués, état/sauvegarde, rendu.
    Tout l'état est sauvegardé avant et restauré après : lancer l'autotest est sans risque. */
 function runSelfTest(){
@@ -6279,6 +6281,14 @@ function runSelfTest(){
         && majDecide(plus, {tard:now-j, tardV:'2999-01-01'}, now)===null
         && majDecide(plus, {tard:now-8*j, tardV:'2999-01-01'}, now)===plus
         && majDecide(plus, {tard:now-j, tardV:'2998-01-01'}, now)===plus;
+    });
+    T('nouvelle version : bouton du pied de page, à côté de la sauvegarde, et réponse en clair', ()=>{
+      const b = document.getElementById('btn-maj'), s = document.getElementById('btn-backup');
+      return b && s && b.parentElement===s.parentElement && b.closest('footer')
+        && /Version /.test(document.getElementById('foot-version').textContent)
+        && majVerdict({version:'2999-01-01'})==='neuve' && majVerdict({version:APP_VERSION})==='a-jour'
+        && majVerdict({version:'2000-01-01'})==='a-jour' && majVerdict(null)==='inconnu'
+        && majVerdict({version:'<b>'})==='inconnu' && majVerdict({})==='inconnu';
     });
     T('nouvelle version : bandeau — texte échappé, lien https seulement, « plus tard » le referme sans toucher au jardin', ()=>{
       const garde = localStorage.getItem(MAJ_KEY), bar = document.getElementById('majbar'), avant = bar.hidden, html0 = bar.innerHTML;
@@ -6984,7 +6994,7 @@ function runSelfTest(){
    LIT un petit fichier public qui donne le numéro de la dernière version. Elle n'envoie rien.
    Au plus une fois par jour, désactivable dans Réglages → Terrain, jamais de mise à jour
    automatique : elle prévient, la personne décide. Hors connexion, l'échec est silencieux. */
-const APP_VERSION = '2026-12-18.2';
+const APP_VERSION = '2026-12-19';
 const MAJ_URL = 'https://fortafai-collab.github.io/mon-potager/version.json';
 const MAJ_KEY = 'potager.maj';      // clé à part : le format de « potager.v2 » ne bouge pas
 const MAJ_JOUR = 24*3600*1000;
@@ -7021,6 +7031,28 @@ function showMajBar(info){
   el.querySelector('#maj-tard').addEventListener('click', ()=>{
     const p = majPrefs(); p.tard = Date.now(); p.tardV = info.version; majSave(p); hideMajBar();
   });
+}
+// réponse en clair à « y a-t-il une nouvelle version ? » : 'neuve', 'a-jour' ou 'inconnu'
+function majVerdict(info){
+  if (!info || typeof info.version !== 'string' || !/^\d{4}-\d{2}-\d{2}(\.\d+)?$/.test(info.version)) return 'inconnu';
+  return versionNewer(info.version, APP_VERSION) ? 'neuve' : 'a-jour';
+}
+// bouton du pied de page : vérification DEMANDÉE, donc immédiate (ni délai d'un jour, ni
+// « plus tard », ni case décochée ne la retiennent) et toujours suivie d'une réponse
+function checkUpdateNow(){
+  const dire = (html)=>showToast(html, [{label:'OK', fn:null}]);
+  if (typeof fetch !== 'function'){ dire('Ce navigateur ne permet pas de vérifier.'); return; }
+  setSave('Vérification de la version…', true);
+  fetch(MAJ_URL, {cache:'no-store'}).then(r=>r.ok ? r.json() : null).then(info=>{
+    const v = majVerdict(info);
+    if (v==='neuve'){
+      const q = majPrefs(); q.vu = Date.now(); delete q.tard; delete q.tardV; majSave(q);
+      showMajBar(info);
+    } else if (v==='a-jour'){
+      hideMajBar();
+      dire('✓ <b>Vous avez la dernière version</b> ('+esc(APP_VERSION)+').');
+    } else dire('La réponse du site est illisible. Réessayez plus tard.');
+  }).catch(()=>dire('<b>Vérification impossible</b> : pas de connexion à internet, ou site injoignable. Votre version : '+esc(APP_VERSION)+'.'));
 }
 function checkUpdate(){
   const p = majPrefs(), now = Date.now();
@@ -7344,6 +7376,8 @@ if (!Object.keys(STATE.config.terrain).length) setMode('terrain');
 else renderGrids();
 updateBrushChip();
 renderCredits();
+document.getElementById('foot-version').textContent = 'Version '+APP_VERSION+'.';
+document.getElementById('btn-maj').addEventListener('click', checkUpdateNow);
 checkUpdate();
 </script>
 </body>

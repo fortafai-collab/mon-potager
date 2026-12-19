@@ -1,5 +1,5 @@
 {
- "version": "2026-12-18.2",
+ "version": "2026-12-19",
  "url": "https://fortafai-collab.github.io/mon-potager/",
- "notes": "Calendrier : une légende en images pour lire la frise de l'année."
+ "notes": "Un bouton en bas de page pour vérifier tout de suite s'il y a une nouvelle version."
 }
