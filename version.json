@@ -1,5 +1,5 @@
 {
- "version": "2026-12-19.4",
+ "version": "2026-12-19.5",
  "url": "https://fortafai-collab.github.io/mon-potager/",
- "notes": "Calendrier : la frise de l'année et la liste des achats s'impriment ou s'enregistrent en PDF."
+ "notes": "Double culture plus simple : un bouton dans la barre d'outils, et au calendrier elle est rangée sous sa culture principale."
 }

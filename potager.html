@@ -332,12 +332,13 @@ kbd{font:600 11.5px var(--font-body); background:var(--bg); border:1px solid var
 .grid.editable .cell{cursor:crosshair}
 .grid.inspect .cell{cursor:pointer}
 .grid .cell.pv::after{content:""; position:absolute; inset:0; background:rgba(46,125,79,.35); outline:1px solid var(--accent)}
-/* double culture : coin haut-gauche = culture d'AVANT, bas-droit = d'APRÈS (liseré blanc
-   pour détacher le coin de la couleur de la planche) */
-.grid .cell .ima,.grid .cell .imz{position:absolute; width:0; height:0; pointer-events:none; z-index:1;
-  filter:drop-shadow(0 0 1.5px rgba(255,255,255,.95))}
-.grid .cell .ima{top:0; left:0; border-top:12px solid transparent; border-right:12px solid transparent; border-top-color:inherit}
-.grid .cell .imz{bottom:0; right:0; border-bottom:12px solid transparent; border-left:12px solid transparent; border-bottom-color:inherit}
+/* double culture : une bande le long du bord HAUT de la planche = culture d'AVANT, le long
+   du bord BAS = culture d'APRÈS (liseré blanc pour la détacher de la couleur de la planche).
+   Une bande par planche, et non un coin par case : un damier de coins brouillait le plan. */
+.grid .cell .ima,.grid .cell .imz{position:absolute; left:0; right:0; height:22%; min-height:4px; max-height:8px;
+  pointer-events:none; z-index:1}
+.grid .cell .ima{top:1.5px; border-bottom:1.5px solid rgba(255,255,255,.95)}
+.grid .cell .imz{bottom:1.5px; border-top:1.5px solid rgba(255,255,255,.95)}
 /* badge « tâches du mois » sur l'onglet Calendrier */
 .calbadge{display:inline-block; min-width:17px; padding:1px 5px; margin-left:6px; border-radius:9px;
   background:var(--accent); color:#fff; font-size:11px; font-weight:800; text-align:center; vertical-align:1px}
@@ -362,6 +363,13 @@ kbd{font:600 11.5px var(--font-body); background:var(--bg); border:1px solid var
 .gantt .gc.gp::after{content:"●"; position:absolute; inset:0; display:flex; align-items:center; justify-content:center; color:#1c5c38; font-size:10px}
 .gantt .gc.gr{background-color:rgba(242,153,28,.55)}
 .gantt .gc.gs.gr{background-image:repeating-linear-gradient(45deg, rgba(46,125,79,.45) 0 4px, rgba(242,153,28,.35) 4px 8px)}
+/* double culture : sa ligne suit celle de sa culture principale, en retrait et teintée ;
+   les mois où la planche est prise par la culture principale sont grisés */
+.gantt .gn.gsub{font-weight:500; padding-left:12px; background:#f3f6f1; gap:4px}
+.gantt .gn.gsub .quand{color:var(--accent); font-weight:700; font-size:11px; flex:none}
+.gantt .gsubc{background-color:#f3f6f1}
+.gantt .gc.gx{background-color:#e4e4df; background-image:none}
+.gantt .gn .g2{color:var(--accent); flex:none}
 .gantt .glegend{grid-column:1 / -1; color:var(--muted); font-size:11.5px; padding:5px 8px}
 /* légende illustrée : chaque pastille reprend EXACTEMENT le dessin des cases de la frise */
 .gantt .glegend.gkey{display:flex; flex-wrap:wrap; gap:6px 16px; align-items:center; color:var(--fg); font-size:12px; padding:7px 8px}
@@ -401,13 +409,30 @@ kbd{font:600 11.5px var(--font-body); background:var(--bg); border:1px solid var
 .achats .ar img{width:28px; height:28px; border-radius:7px; object-fit:cover}
 .achats .ar b{flex:1}
 .achats .ar span{color:var(--muted); font-size:12.5px}
-/* successions dans l'inspecteur */
-.interrow{display:flex; align-items:center; gap:6px; flex-wrap:wrap; margin:4px 0}
-.interrow .lbl{font-size:12.5px; font-weight:700; min-width:118px}
-.interrow button{display:inline-flex; align-items:center; gap:4px; border:1px solid var(--line); background:var(--surface);
+/* double culture dans l'inspecteur : la planche racontée de haut en bas, dans l'ordre de
+   l'année — avant, culture principale, après. Toujours visible, pas rangée dans un onglet. */
+.seq{border:1px solid var(--line); border-radius:12px; padding:8px 10px; margin:8px 0 4px; background:var(--bg)}
+.seq h4{margin:0 0 6px; font-size:13px}
+.seq h4 small{font-weight:400; color:var(--muted)}
+.seqstep{display:flex; align-items:center; gap:8px; min-height:38px; padding:4px 8px; border-radius:10px;
+  background:var(--surface); border:1px solid var(--line); font-size:13px}
+.seqstep img{width:26px; height:26px; border-radius:7px; object-fit:cover; flex:none}
+.seqstep .sw{width:6px; align-self:stretch; border-radius:3px; flex:none}
+.seqstep .txt{flex:1; min-width:0; line-height:1.25}
+.seqstep .txt small{display:block; color:var(--muted); font-size:11.5px}
+.seqstep.main{border-color:var(--accent); background:rgba(46,125,79,.10)}
+.seqstep.vide{border-style:dashed; background:transparent; cursor:pointer; color:var(--accent); font-weight:700; width:100%; text-align:left; font-family:inherit}
+.seqstep.vide:hover{background:rgba(46,125,79,.08)}
+.seqstep.vide .plus{width:26px; height:26px; border-radius:7px; border:1.5px dashed var(--accent); display:flex; align-items:center; justify-content:center; font-size:16px; flex:none}
+.seqstep button.mini{border:1px solid var(--line); background:var(--surface); border-radius:8px; padding:3px 7px; font-size:11.5px; cursor:pointer; flex:none}
+.seqarrow{text-align:center; color:var(--muted); font-size:12px; line-height:1.1; margin:1px 0}
+.seqpick{border:1px solid var(--accent); border-radius:10px; padding:7px 8px; margin:4px 0; background:var(--surface)}
+.seqpick p{margin:0 0 5px; font-size:12.5px}
+.seqpick .chips{display:flex; flex-wrap:wrap; gap:5px}
+.seqpick .chips button{display:inline-flex; align-items:center; gap:4px; border:1px solid var(--line); background:var(--surface);
   border-radius:9px; padding:3px 8px; font-size:12px; cursor:pointer}
-.interrow button img{width:18px; height:18px; border-radius:4px}
-.interrow button.cur{border-color:var(--accent); background:rgba(46,125,79,.12); font-weight:700}
+.seqpick .chips button:hover{border-color:var(--accent)}
+.seqpick .chips button img{width:18px; height:18px; border-radius:4px}
 .grid .cell.sel{outline:2px solid #1668c7; outline-offset:-2px; z-index:3}
 .grid .rlab{
   position:absolute; display:flex; align-items:center; justify-content:center;
@@ -594,6 +619,7 @@ footer.note{color:var(--muted); font-size:12.5px; margin-top:26px; border-top:1p
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m8 20-5-5L14 4l6 6-9 10Z"/><path d="M8 20h13"/></svg><span class="tl">Gomme</span></button>
     <button class="tool" id="btn-wand" title="Baguette magique : réorganise les légumes que vous avez posés pour réduire les alertes (rotation, voisinages, ombre, place) et remplir le terrain — surfaces ajustées, Ctrl+Z pour revenir. Si rien de mieux n’est trouvé, votre plan n’est pas modifié et la baguette vous le dit.">🪄<span class="tl">Optimiser</span></button>
     <button class="tool" id="btn-suggest" title="Générer un plan pour l’année affichée : proposition depuis l’année précédente, ou 🌱 jardin automatique d’après la moyenne de vos dernières années (sans historique : jardin type des cultures les plus courantes, à la taille du terrain). Chaque clic tire une combinaison différente, parfois avec une nouveauté compatible — « 🔄 Une autre » pour enchaîner, Ctrl+Z pour revenir">💡<span class="tl">Proposer</span></button>
+    <button class="tool" id="btn-double" title="Double culture : faire produire deux fois la même planche — une culture rapide avant la principale (radis avant les tomates) ou après elle (mâche après les haricots). Cliquez ici, puis sur la planche.">🔁<span class="tl">Double culture</span></button>
     <button class="tool" data-tool="pick" aria-pressed="false" title="Pipette : cliquez une case pour prendre son légume (ou clic droit à tout moment)">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m2 22 1-4 9-9 3 3-9 9Z"/><path d="m14 6 2-2a2.4 2.4 0 0 1 4 0 2.4 2.4 0 0 1 0 4l-2 2"/><path d="m12 9 3 3"/></svg><span class="tl">Pipette</span></button>
     <span class="tool-sep"></span>
@@ -844,7 +870,7 @@ footer.note{color:var(--muted); font-size:12.5px; margin-top:26px; border-top:1p
       <li><b>Dessinez votre terrain</b> (bouton «&nbsp;Terrain&nbsp;» de la barre d'outils) : la forme de vos planches au pinceau ou au rectangle, en <i>plein air</i> ou en <i>serre</i> — puis les <b>🌳 haies et 🧱 bâtiments</b> qui font de l'ombre, avec leur hauteur (le voile bleuté montre l'ombre en direct). 1 case = 25 cm. Le terrain est commun à toutes les années.</li>
       <li><b>Remplissez l'année</b> : peignez vos légumes depuis le Catalogue… ou laissez travailler <b>💡 Proposer</b> (proposition depuis l'an passé, ou 🌱 jardin automatique d'après vos 5 dernières années — et sans aucun historique, un <b>jardin type</b> fait des cultures les plus courantes, à la taille de votre terrain ; chaque clic tire une combinaison différente, « 🔄 Une autre » pour enchaîner).</li>
       <li><b>Lisez l'onglet Analyse</b> : surfaces par culture et <b>alertes triées par gravité</b> — 🟥 risque fort, 🟧 rendement pénalisé, 🟨 conseil ; «&nbsp;voir&nbsp;» localise la case. Puis <b>🪄 Optimiser</b> réorganise vos légumes pour les réduire (mêmes proportions, Ctrl+Z pour revenir — et si rien de mieux n'existe, il le dit sans rien toucher).</li>
-      <li><b>Inspectez une planche</b> (outil Inspecter) : historique de la case, <b>💡 suggestions classées</b>, <b>🩺 santé</b> (menaces, calque de propagation, fleurs alliées à peindre) et <b>🔁 double culture</b> (radis avant les tomates, mâche après les haricots — la planche produit deux fois).</li>
+      <li><b>Inspectez une planche</b> (outil Inspecter) : historique de la case, <b>💡 suggestions classées</b>, <b>🩺 santé</b> (menaces, calque de propagation, fleurs alliées à peindre) et, juste sous le nom de la culture, le bandeau <b>🔁 double culture</b> : «&nbsp;＋ Ajouter une culture avant&nbsp;» ou «&nbsp;après&nbsp;» (radis avant les tomates, mâche après les haricots — la planche produit deux fois). Le bouton <b>🔁 Double culture</b> de la barre d'outils y mène aussi.</li>
       <li><b>Suivez le 📆 Calendrier</b> : que semer / planter / récolter ce mois-ci d'après votre plan, avertissements gelées (réglez vos dates dans Réglages → Terrain), frise de l'année et <b>🛒 liste des achats</b>.</li>
       <li><b>Vos données</b> : tout s'enregistre automatiquement <b>dans ce navigateur, sur cet appareil</b> — nulle part ailleurs. Pensez à «&nbsp;sauvegarder dans un fichier&nbsp;» (tout en bas de la page) de temps en temps : c'est votre seule copie de secours. Tout est expliqué dans l'onglet <b>💾 Mes données</b>. Pour offrir l'application, donnez <code>potager.html</code> seul : elle démarre vierge.</li>
     </ol>
@@ -871,7 +897,7 @@ footer.note{color:var(--muted); font-size:12.5px; margin-top:26px; border-top:1p
         <img class="hshot" data-shot="s4" alt="L'onglet Analyse et ses alertes colorées" loading="lazy">
       </figure>
       <figure class="step">
-        <figcaption><b>⑤ Inspectez une planche.</b> Outil <b>Inspecter</b> puis clic sur une case : historique, <b>💡 suggestions classées</b>, <b>🩺 santé</b> (menaces, calque de propagation, alliées à peindre) et <b>🔁 double culture</b> (une culture rapide avant/après la principale).</figcaption>
+        <figcaption><b>⑤ Inspectez une planche.</b> Outil <b>Inspecter</b> puis clic sur une case : historique, <b>💡 suggestions classées</b>, <b>🩺 santé</b> (menaces, calque de propagation, alliées à peindre) et le bandeau <b>🔁 double culture</b> (une culture rapide avant/après la principale).</figcaption>
         <img class="hshot" data-shot="s5" alt="Le panneau Inspecter et ses onglets" loading="lazy">
       </figure>
       <figure class="step">
@@ -1105,7 +1131,7 @@ footer.note{color:var(--muted); font-size:12.5px; margin-top:26px; border-top:1p
       <li>L'onglet <b>📆 Calendrier</b> (en haut) lit <b>votre plan de l'année affichée</b> et les fiches culture, et répond à «&nbsp;<b>que faire ce mois-ci&nbsp;?</b>&nbsp;» : à semer 🌱, à planter 🪴, à récolter 🧺 — avec la surface prévue au plan et un lien direct vers chaque fiche — et le bouton flottant <b>« ← Retour »</b> (en bas à gauche) vous ramène ensuite exactement d'où vous venez. La pastille verte sur l'onglet compte les tâches du mois en cours.</li>
       <li>La <b>frise de l'année</b> montre d'un coup d'œil semis (hachures), plantation (●) et récolte (orange) de chaque culture du plan, mois par mois. Les mois marqués <b>❄</b> sont à risque de gel <b>chez vous</b>.</li>
       <li><b>Vos dates de gel</b> se règlent dans Réglages → 🗺 Terrain (dernières gelées de printemps, premières d'automne — par défaut les saints de glace, mi-mai, et mi-octobre). Les cultures <b>gélives</b> (tomate, courgette, basilic…) à semer ou planter avant vos dernières gelées portent un avertissement : semer au chaud, attendre pour planter dehors.</li>
-      <li><b>🔁 Double culture</b> (enchaînements, successions) : la même planche <b>produit deux fois</b> — elle ne reste pas nue avant et après sa culture principale. Inspectez une planche → onglet <b>«&nbsp;🔁 Double culture&nbsp;»</b> : il montre les mois où la planche est libre et propose des <b>cultures rapides compatibles</b> (radis, salade, mâche, épinard…) à glisser <i>avant</i> (ex. radis avant les tomates) ou <i>après</i> (ex. mâche après les haricots). Un clic pose sur toute la planche — repérable aux <b>coins colorés</b> (haut-gauche = avant, bas-droit = après) et au <b>🔁 sur l'étiquette</b> ; le ✕ retire. Comptée dans le calendrier et la liste d'achats — et si 🪄 Optimiser déplace la culture principale, <b>sa double culture la suit</b>.</li>
+      <li><b>🔁 Double culture</b> (enchaînements, successions) : la même planche <b>produit deux fois</b> — elle ne reste pas nue avant et après sa culture principale. <b>Comment faire :</b> cliquez le bouton <b>🔁 Double culture</b> de la barre d'outils puis la planche (ou cliquez simplement la planche avec l'outil Inspecter). À droite, sous le nom de la culture, la planche est racontée dans l'ordre de l'année : <b>＋ Ajouter une culture avant</b> → la culture principale → <b>＋ Ajouter une culture après</b>, avec les mois où la planche est libre. Un clic sur «&nbsp;＋&nbsp;» propose les <b>cultures rapides compatibles</b> (radis, salade, mâche, épinard…) ; un clic sur l'une d'elles la pose sur <b>toute la planche</b>. «&nbsp;changer&nbsp;» la remplace, le ✕ la retire, Ctrl+Z annule. <b>Sur le plan</b> : l'étiquette devient «&nbsp;radis → tomate → mâche&nbsp;» (ou «&nbsp;tomate 🔁&nbsp;» si la place manque), avec une bande de couleur en haut de la planche pour la culture d'avant, en bas pour celle d'après. <b>Dans le calendrier</b> : la double culture est rangée juste sous sa culture principale («&nbsp;↳ avant&nbsp;», «&nbsp;↳ après&nbsp;»), les mois où la planche est prise sont grisés, et les tâches du mois ne la citent que quand la planche est libre. Comptée dans la liste d'achats — et si 🪄 Optimiser déplace la culture principale, <b>sa double culture la suit</b>.</li>
       <li><b>🛒 La liste des achats</b> (bas du Calendrier) estime, d'après les surfaces peintes et l'espacement de chaque légume, le nombre de <b>plants</b> (cultures repiquées) ou de <b>sachets de graines</b> (semis direct). «&nbsp;Copier la liste&nbsp;» l'emporte à la jardinerie. Les pérennes déjà en place ne sont pas comptées.</li>
     </ul>
     </div>
@@ -2371,6 +2397,7 @@ function defaultConfig(){
 function esc(s){ return String(s).replace(/[&<>"']/g, ch=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch])); }
 let curYear = null;           // année affichée (chaîne)
 let tool = 'inspect';
+let interOpen = null;   // double culture : {pos, slot} du choix ouvert dans l'inspecteur
 let mode = 'cultures';        // 'cultures' | 'terrain' (dessin des planches)
 let terrainBrush = 1;         // 1 = plein air, 2 = serre
 let brushKey = 'tomate';
@@ -3244,6 +3271,37 @@ function remapInter(y, oldMap, oldInter){
     }
   STATE.inter[y] = ni;
 }
+/* Quand la planche est-elle prise par sa culture principale ? `install` = le mois où elle
+   s'installe, `free` = son dernier mois de récolte. Une seule définition, partagée par les
+   suggestions, l'inspecteur, la frise et les tâches du mois : ils ne peuvent pas se contredire. */
+function interWindow(mainK){
+  const cal = cropCal(mainK);
+  return {install: (cal.p && cal.p[0]) || (cal.s && cal.s[1]) || 5, free: (cal.r && cal.r[1]) || 9};
+}
+// le mois m est-il possible pour une double culture posée AVANT ('a') ou APRÈS ('z') mainK ?
+function interOk(mainK, slot, m){
+  const w = interWindow(mainK);
+  return slot==='a' ? m <= w.install : m >= w.free;
+}
+/* Les doubles cultures de l'année, par culture : surface en cases et places occupées
+   (« avant Tomate », « après Haricot »). Une double culture sans culture principale
+   dessous n'a plus de sens : elle est ignorée. */
+function interSurf(y){
+  const out = {}, m0 = getMap(y), inters = STATE.inter[y] || {};
+  for (const pos in inters){
+    const main = m0[pos];
+    if (!terrainAt(pos) || !main || !CROPS[main]) continue;
+    for (const slot of ['a','z']){
+      const k = inters[pos][slot];
+      if (!k || !CROPS[k]) continue;
+      const e = (out[k] ||= {n:0, wins:[]});
+      e.n++;
+      if (!e.wins.some(w=>w.main===main && w.slot===slot)) e.wins.push({main, slot});
+    }
+  }
+  return out;
+}
+const interCtx = wins => wins.map(w=>(w.slot==='a' ? 'avant ' : 'après ')+CROPS[w.main].l.toLowerCase()).join(', ');
 function setInter(y, cellSet, slot, k){
   STATE.inter[y] = STATE.inter[y] || {};
   for (const pos of cellSet){
@@ -3264,41 +3322,42 @@ function quickCrops(){
 /* suggestions d'enchaînement pour une culture principale : AVANT = semable tôt, planche
    rendue avant l'installation du principal ; APRÈS = semable quand sa récolte commence */
 function interSuggest(mainK, slot){
-  const cal = cropCal(mainK);
-  const start = (cal.p && cal.p[0]) || (cal.s && cal.s[1]) || 5;   // quand le principal s'installe
-  const end = (cal.r && cal.r[1]) || 9;                            // quand la planche se libère
+  const w = interWindow(mainK), start = w.install, end = w.free;
   const out = [];
   for (const k of quickCrops()){
     if (rotKey(k)===rotKey(mainK) || isFoe(k, mainK)) continue;
     const c2 = cropCal(k);
-    if (slot==='a'){ if (c2.s[0] < start && c2.s[0] <= Math.max(2, start-2)) out.push(k); }
+    if (slot==='a'){
+      // semée tôt ET déjà récoltable quand le principal s'installe : sans cette seconde
+      // condition, carotte ou céleri étaient proposés « avant les tomates »
+      if (c2.s[0] < start && c2.s[0] <= Math.max(2, start-2) && (!c2.r || c2.r[0] <= start)) out.push(k);
+    }
     else { if (monthIn(end, c2.s) || monthIn(Math.min(12, end+1), c2.s)) out.push(k); }
   }
-  return out.sort((a,b)=>CROPS[a].l.localeCompare(CROPS[b].l)).slice(0, 7);
+  // toutes les candidates : une coupe à 7 par ordre alphabétique cachait radis et mâche
+  return out.sort((a,b)=>CROPS[a].l.localeCompare(CROPS[b].l));
 }
 
 /* ===== Tâches du mois : ce que VOTRE plan demande de semer / planter / récolter ===== */
 function calTasks(y, m){
   const out = {semer:[], planter:[], recolter:[]};
   const seen = {semer:new Set(), planter:new Set(), recolter:new Set()};
-  const surf = {}, isurf = {};
+  const surf = {};
   const m0 = getMap(y);
   for (const pos in m0){ if (terrainAt(pos)) surf[m0[pos]] = (surf[m0[pos]]||0)+1; }
-  const inters = STATE.inter[y] || {};
-  for (const pos in inters){
-    if (!terrainAt(pos)) continue;
-    for (const slot of ['a','z']){ const k = inters[pos][slot]; if (k) isurf[k] = (isurf[k]||0)+1; }
-  }
-  const consider = (k, n, inter) => {
+  const isurf = interSurf(y);
+  const consider = (k, n, wins) => {
     if (!CROPS[k] || k==='inconnu' || CROPS[k].f==='autre') return;
+    // une double culture n'a de tâche que les mois où sa planche est libre
+    if (wins && !wins.some(w=>interOk(w.main, w.slot, m))) return;
     const cal = cropCal(k);
-    const add = list => { if (!seen[list].has(k)){ seen[list].add(k); out[list].push({k, n, inter}); } };
+    const add = list => { if (!seen[list].has(k)){ seen[list].add(k); out[list].push({k, n, inter:!!wins, ctx: wins ? interCtx(wins) : ''}); } };
     if (monthIn(m, cal.s)) add('semer');
     if (monthIn(m, cal.p)) add('planter');
     if (monthIn(m, cal.r)) add('recolter');
   };
-  for (const k in surf) consider(k, surf[k], false);
-  for (const k in isurf) consider(k, isurf[k], true);
+  for (const k in surf) consider(k, surf[k], null);
+  for (const k in isurf) consider(k, isurf[k].n, isurf[k].wins);
   for (const l in out) out[l].sort((a,b)=>b.n-a.n);
   return out;
 }
@@ -3311,14 +3370,10 @@ function parseEsp(txt){
   return m[2]==='m' ? v*100 : v;
 }
 function shoppingList(y){
-  const surf = {}, isurf = {};
+  const surf = {};
   const m0 = getMap(y);
   for (const pos in m0){ if (terrainAt(pos)) surf[m0[pos]] = (surf[m0[pos]]||0)+1; }
-  const inters = STATE.inter[y] || {};
-  for (const pos in inters){
-    if (!terrainAt(pos)) continue;
-    for (const slot of ['a','z']){ const k = inters[pos][slot]; if (k) isurf[k] = (isurf[k]||0)+1; }
-  }
+  const isurf = interSurf(y);
   const rows = [];
   const doOne = (k, n, inter) => {
     const c = CROPS[k];
@@ -3334,10 +3389,11 @@ function shoppingList(y){
       const ns = Math.max(1, Math.ceil(m2/4));
       txt = ns+' sachet'+(ns>1?'s':'')+' de graines';
     }
-    rows.push({k, m2, txt, inter});
+    rows.push({k, m2, txt, inter:!!inter, ctx: inter ? interCtx(inter) : ''});
   };
-  for (const k in surf) doOne(k, surf[k], false);
-  for (const k in isurf) if (!surf[k]) doOne(k, isurf[k], true);
+  // une culture à la fois principale et en double culture : les deux surfaces s'ajoutent
+  for (const k in surf) doOne(k, surf[k] + (isurf[k] ? isurf[k].n : 0), null);
+  for (const k in isurf) if (!surf[k]) doOne(k, isurf[k].n, isurf[k].wins);
   rows.sort((a,b)=>b.m2-a.m2);
   return rows;
 }
@@ -3403,7 +3459,7 @@ function taskHTML(t, verb, m){
     ? '<small class="gelw">⚠ gélif — chez vous, gel possible jusqu’'+(gelTxt(gel.sp)[0]==='m'?'à la ':'au ')+gelTxt(gel.sp)
       +(verb==='semer'?' : semer au chaud':' : attendre pour planter dehors')+'</small>' : '';
   return '<div class="tk">'+thumb(t.k, 'tph')
-    + '<div><b>'+esc(CROPS[t.k].l)+'</b>'+(t.inter?' <span class="hint">(double culture)</span>':'')
+    + '<div><b>'+esc(CROPS[t.k].l)+'</b>'+(t.inter?' <span class="hint">(🔁 double culture, '+esc(t.ctx)+')</span>':'')
     + '<small>'+(t.n*0.0625).toFixed(1).replace('.',',')+' m² au plan · '
     + esc((cropInfo(t.k)||{})[verb==='semer'?'semis':verb==='planter'?'plant':'rec']||'')+'</small>'
     + warn
@@ -3436,21 +3492,23 @@ function renderCalendrier(){
   const rows = shoppingList(curYear);
   document.getElementById('cal-achats').innerHTML = rows.length
     ? '<div class="achats">'+rows.map(r=>'<div class="ar">'+thumb(r.k,'tph')
-        +'<b>'+esc(CROPS[r.k].l)+(r.inter?' <span class="hint">(double culture)</span>':'')+'</b>'
+        +'<b>'+esc(CROPS[r.k].l)+(r.inter?' <span class="hint">(🔁 double culture, '+esc(r.ctx)+')</span>':'')+'</b>'
         +'<span>'+r.m2.toFixed(1).replace('.',',')+' m² → '+r.txt+'</span></div>').join('')
       +'</div><div class="btnrow" style="margin-top:8px"><button class="action" id="btn-achats-copy">📋 Copier la liste</button></div>'
     : '<p class="hint">Peignez des cultures sur l’année affichée pour obtenir la liste.</p>';
 }
 function ganttHTML(y){
   const gel = STATE.config.gel;
-  const surf = {}, isurf = {};
+  const surf = {};
   const m0 = getMap(y);
   for (const pos in m0){ if (terrainAt(pos)) surf[m0[pos]] = (surf[m0[pos]]||0)+1; }
-  const inters = STATE.inter[y] || {};
-  for (const pos in inters) for (const slot of ['a','z']){ const k2 = inters[pos][slot]; if (k2 && terrainAt(pos)) isurf[k2] = (isurf[k2]||0)+1; }
-  const ks = [...new Set([...Object.keys(surf), ...Object.keys(isurf)])]
+  // doubles cultures rangées par culture principale : subs[tomate] = [{slot:'a', k:'radis'}, …]
+  const subs = {}, isurf = interSurf(y);
+  for (const k2 in isurf) for (const w of isurf[k2].wins) (subs[w.main] ||= []).push({slot:w.slot, k:k2});
+  for (const mk in subs) subs[mk].sort((a,b)=>a.slot.localeCompare(b.slot) || CROPS[a.k].l.localeCompare(CROPS[b.k].l));
+  const ks = Object.keys(surf)
     .filter(k=>CROPS[k] && k!=='inconnu' && CROPS[k].f!=='autre')
-    .filter(k=>{ const c = cropCal(k); return c.s || c.p || c.r; });
+    .filter(k=>{ const c = cropCal(k); return c.s || c.p || c.r || subs[k]; });
   if (!ks.length) return '<p class="hint">Peignez des cultures pour voir la frise.</p>';
   // tri par début d'activité (semis, sinon plantation, sinon récolte)
   const startOf = k => { const c = cropCal(k); return (c.s && c.s[0]) || (c.p && c.p[0]) || (c.r && c.r[0]) || 13; };
@@ -3460,7 +3518,8 @@ function ganttHTML(y){
   let h = '<div class="gantt"><div class="glegend gkey">'
     + key.map(([c, txt])=>'<span class="gk"><span class="gc '+c+'" data-key="'+c+'"></span>'+txt+'</span>').join('')
     + '<span class="gk"><span class="gfrost">❄</span>mois à risque de gel</span>'
-    + '<span class="gk"><span class="hint">⤷</span>double culture</span></div>'
+    + '<span class="gk"><span class="gc gsubc" data-key2="gsubc" style="display:inline-flex;align-items:center;justify-content:center;color:var(--accent);font-weight:700">↳</span>double culture : sous sa culture principale</span>'
+    + '<span class="gk"><span class="gc gx" data-key2="gx"></span>planche prise par la culture principale</span></div>'
     + '<div class="gh"></div>';
   for (let m=1; m<=12; m++){
     const frost = m < Math.ceil(gel.sp) || m > Math.floor(gel.au) || (m===Math.floor(gel.au) && gel.au%1===0);
@@ -3468,10 +3527,22 @@ function ganttHTML(y){
   }
   for (const k of ks){
     const cal = cropCal(k);
-    h += '<div class="gn">'+thumb(k,'tph')+esc(CROPS[k].l)+(isurf[k]&&!surf[k]?' <span class="hint">⤷</span>':'')+'</div>';
+    h += '<div class="gn">'+thumb(k,'tph')+esc(CROPS[k].l)+(subs[k]?' <span class="g2" title="Cette planche porte une double culture">🔁</span>':'')+'</div>';
     for (let m=1; m<=12; m++){
       const cls = (monthIn(m,cal.s)?' gs':'') + (monthIn(m,cal.p)?' gp':'') + (monthIn(m,cal.r)?' gr':'');
       h += '<div class="gc'+cls+'" title="'+esc(CROPS[k].l)+' — '+MOIS_L[m-1]+'"></div>';
+    }
+    // ses doubles cultures, juste dessous : seuls les mois où la planche est libre comptent
+    for (const sb of (subs[k] || [])){
+      const c2 = cropCal(sb.k), quand = sb.slot==='a' ? 'avant' : 'après';
+      h += '<div class="gn gsub" data-sub="'+sb.slot+'" title="'+esc(CROPS[sb.k].l)+', '+quand+' '+esc(CROPS[k].l.toLowerCase())+' sur la même planche">'
+        + '<span class="quand">↳ '+quand+'</span>'+thumb(sb.k,'tph')+esc(CROPS[sb.k].l)+'</div>';
+      for (let m=1; m<=12; m++){
+        const ok = interOk(k, sb.slot, m);
+        const cls = ok ? (monthIn(m,c2.s)?' gs':'') + (monthIn(m,c2.p)?' gp':'') + (monthIn(m,c2.r)?' gr':'') : ' gx';
+        h += '<div class="gc gsubc'+cls+'" title="'+esc(CROPS[sb.k].l)+' — '+MOIS_L[m-1]
+          + (ok ? '' : ' : planche prise par '+esc(CROPS[k].l.toLowerCase()))+'"></div>';
+      }
     }
   }
   h += '<div class="glegend">Détails et nuances : la fiche de chaque culture.</div></div>';
@@ -3643,18 +3714,19 @@ function renderGrids(){
         if (eB&&eR) d.style.borderBottomRightRadius='7px';
       }
     }
-    // enchaînements : petit coin haut-gauche (culture d'AVANT) / bas-droit (d'APRÈS)
+    // double culture : bande sur le bord haut de la planche (culture d'AVANT) / bas (d'APRÈS)
     if (mode!=='terrain' && CELLS[cellIdx]>=16){
       const it = interAt(curYear, pos);
       if (it){
-        if (it.a && CROPS[it.a]){
+        const bord = dr => regAt[(r+dr)+','+c]!==reg;   // cette case est-elle au bord haut (-1) ou bas (+1) ?
+        if (it.a && CROPS[it.a] && bord(-1)){
           const sA = document.createElement('span');
-          sA.className = 'ima'; sA.style.borderTopColor = cropColor(it.a);
+          sA.className = 'ima'; sA.style.background = cropColor(it.a);
           d.appendChild(sA);
         }
-        if (it.z && CROPS[it.z]){
+        if (it.z && CROPS[it.z] && bord(1)){
           const sZ = document.createElement('span');
-          sZ.className = 'imz'; sZ.style.borderBottomColor = cropColor(it.z);
+          sZ.className = 'imz'; sZ.style.background = cropColor(it.z);
           d.appendChild(sZ);
         }
         d.title = (reg?CROPS[reg.k].l:'')
@@ -3688,10 +3760,16 @@ function renderGrids(){
       box.style.height = CELLS[cellIdx]+'px';
       const em = reg.k==='inconnu' ? '' : cropEmoji(reg.k);
       const name = reg.k==='inconnu' ? '?' : CROPS[reg.k].l.toLowerCase();
-      // 🔁 = cette planche porte une double culture (avant/après) — détail dans Inspecter
-      let hasInter = false;
-      for (const pos2 of reg.set){ const it2 = interAt(curYear, pos2); if (it2 && (it2.a || it2.z)){ hasInter = true; break; } }
-      const txt = (em ? em+' ' : '')+name+(hasInter ? ' 🔁' : '');
+      // double culture : l'étiquette raconte la planche dans l'ordre, « radis → tomate → mâche ».
+      // Trop longue pour la planche, elle se réduit au nom suivi de 🔁.
+      let ia = null, iz = null;
+      for (const pos2 of reg.set){ const it2 = interAt(curYear, pos2); if (it2){ ia = ia || it2.a; iz = iz || it2.z; } }
+      const nm = k2 => (k2 && CROPS[k2]) ? CROPS[k2].l.toLowerCase() : '';
+      let txt = (em ? em+' ' : '')+name;
+      if (nm(ia) || nm(iz)){
+        const seqTxt = (nm(ia) ? nm(ia)+' → ' : '')+txt+(nm(iz) ? ' → '+nm(iz) : '');
+        txt = (seqTxt.length*9.5*0.58+4 <= w*1.15) ? seqTxt : txt+' 🔁';
+      }
       const col = cropColor(reg.k);
       // le nom est toujours écrit, même petit (il peut déborder un peu de la planche)
       const fs = labelFont(txt, w);
@@ -4119,34 +4197,46 @@ function renderInfoCard(){
   /* le détail est organisé en onglets : l'essentiel visible, le reste à un clic */
   // 🔁 DOUBLE CULTURE : la même planche produit deux fois — une culture rapide AVANT que
   // la principale s'installe (radis avant les tomates) et/ou APRÈS sa récolte (mâche
-  // après les haricots). Onglet dédié pour que la fonction se voie, avec les mois concrets.
-  let interHtml = '';
-  if (isEditable(curYear) && k && k!=='inconnu' && reg && !CROPS[k].per && CROPS[k].f!=='fleur' && CROPS[k].f!=='autre'){
+  // après les haricots). Affichée d'office sous la culture, dans l'ordre de l'année :
+  // rangée dans un quatrième onglet, personne ne la trouvait.
+  if (k && k!=='inconnu' && reg && !CROPS[k].per && CROPS[k].f!=='fleur' && CROPS[k].f!=='autre'){
     const it = interAt(curYear, pos) || {};
-    const calK = cropCal(k);
-    const installM = (calK.p && calK.p[0]) || (calK.s && calK.s[1]) || 5;   // quand k s'installe
-    const freeM = (calK.r && calK.r[1]) || 9;                               // quand k libère la planche
-    const row = (slot, lbl) => {
-      const cur = it[slot];
-      const sug = interSuggest(k, slot);
-      if (!cur && !sug.length) return '';
-      const hcur = (cur && CROPS[cur])
-        ? '<button class="cur" data-interdel="'+slot+'" title="Retirer cette double culture de la planche">'+thumb(cur)+esc(CROPS[cur].l)+' ✕</button>'
-        : '';
-      const chips = sug.filter(s=>s!==cur).map(s=>
-        '<button data-inter="'+slot+'" data-ik="'+s+'" title="Semis : '+esc(((cropInfo(s)||{}).semis)||'?')+'">'
-        + thumb(s)+esc(CROPS[s].l)+'</button>').join('');
-      return '<div class="interrow"><span class="lbl">'+lbl+'</span>'+hcur+chips+'</div>';
+    const edit = isEditable(curYear);
+    const w = interWindow(k);
+    const open = (edit && interOpen && reg.set.has(interOpen.pos)) ? interOpen.slot : null;
+    const step = (slot) => {
+      const cur = it[slot], quand = slot==='a' ? 'Avant' : 'Après';
+      const libre = slot==='a' ? 'planche libre jusqu’en '+MOIS_L[w.install-1] : 'planche libre dès '+MOIS_L[Math.min(12, w.free+1)-1];
+      let h2;
+      if (cur && CROPS[cur]){
+        h2 = '<div class="seqstep" data-seq="'+slot+'"><span class="sw" style="background:'+cropColor(cur)+'"></span>'+thumb(cur)
+          + '<span class="txt"><b>'+esc(CROPS[cur].l)+'</b><small>'+quand.toLowerCase()+' · '+libre+'</small></span>'
+          + (edit ? '<button class="mini" data-interopen="'+slot+'" title="Choisir une autre culture">changer</button>'
+              + '<button class="mini" data-interdel="'+slot+'" title="Retirer cette double culture de la planche">✕</button>' : '')
+          + '</div>';
+      } else if (edit){
+        h2 = '<button class="seqstep vide" data-seq="'+slot+'" data-interopen="'+slot+'"><span class="plus">＋</span>'
+          + '<span class="txt">Ajouter une culture '+quand.toLowerCase()+'<small>'+libre+'</small></span></button>';
+      } else return '';
+      if (open===slot){
+        const sug = interSuggest(k, slot).filter(s=>s!==cur);
+        h2 += '<div class="seqpick"><p><b>Que cultiver '+quand.toLowerCase()+' '+esc(CROPS[k].l.toLowerCase())+' ?</b> '
+          + (sug.length ? 'Cultures rapides, compatibles, d’une autre famille :' : 'Aucune culture rapide compatible connue pour cette période.')+'</p>'
+          + '<div class="chips">'+sug.map(s=>
+              '<button data-inter="'+slot+'" data-ik="'+s+'" title="Semis : '+esc(((cropInfo(s)||{}).semis)||'?')+'">'
+              + thumb(s)+esc(CROPS[s].l)+'</button>').join('')
+          + '<button data-interopen="" title="Refermer sans rien changer">fermer</button></div></div>';
+      }
+      return h2;
     };
-    const rows = row('a','⏪ AVANT — planche libre jusqu’en '+MOIS_C[installM-1])
-      + row('z','⏩ APRÈS — libre dès '+MOIS_C[Math.min(12, freeM+1)-1]);
-    if (rows) interHtml =
-      '<p class="hint" style="margin:0 0 4px"><b>🔁 La même planche peut produire deux fois.</b> '
-      + esc(CROPS[k].l)+' occupe la planche d’environ '+MOIS_C[installM-1]+' à '+MOIS_C[freeM-1]
-      + ' : avant et après, elle est libre pour une <b>culture rapide</b> (cycle court, compatible, autre famille).</p>'
-      + rows
-      + '<p class="hint" style="margin:6px 0 0">Un clic pose sur <b>toute la planche</b> — repérable aux <b>coins colorés</b> et au 🔁 sur l’étiquette ; le ✕ retire ; Ctrl+Z annule. Compté dans le 📆 Calendrier et la 🛒 liste d’achats. Si 🪄 Optimiser déplace '
-      + esc(CROPS[k].l.toLowerCase())+', sa double culture le suit.</p>';
+    const sa = step('a'), sz = step('z');
+    if (sa || sz) html += '<div class="seq" id="seq-box"><h4>🔁 Double culture <small>— la même planche peut produire deux fois</small></h4>'
+      + sa + (sa ? '<div class="seqarrow">▼</div>' : '')
+      + '<div class="seqstep main"><span class="sw" style="background:'+cropColor(k)+'"></span>'+thumb(k)
+      + '<span class="txt"><b>'+esc(CROPS[k].l)+'</b><small>culture principale · de '+MOIS_L[w.install-1]+' à '+MOIS_L[w.free-1]+'</small></span></div>'
+      + (sz ? '<div class="seqarrow">▼</div>' : '') + sz
+      + (edit ? '<p class="hint" style="margin:6px 0 0">Posée sur <b>toute la planche</b> ; Ctrl+Z annule. Comptée dans le 📆 Calendrier et les 🛒 achats.</p>' : '')
+      + '</div>';
   }
   const infos = '<dl class="kv">'+historyAtCell(r, c).map(([y,t2])=>'<dt>'+y+'</dt><dd>'+t2+'</dd>').join('')+'</dl>';
   let sugHtml = '';
@@ -4184,9 +4274,9 @@ function renderInfoCard(){
     }
     if (sante) sante += '<p class="hint" style="margin:8px 0 0">Lutte bio et prévention détaillées : onglet 📋 Fiches.</p>';
   }
-  const panes = {infos, suggestions: sugHtml, double: interHtml, sante};
+  const panes = {infos, suggestions: sugHtml, sante};
   if (!panes[infoTab]) infoTab = 'infos';
-  const TL = {infos:'📋 Infos', suggestions:'💡 Suggestions', double:'🔁 Double culture', sante:'🩺 Santé'};
+  const TL = {infos:'📋 Infos', suggestions:'💡 Suggestions', sante:'🩺 Santé'};
   html += '<div class="htabs itabs">'
     + Object.keys(TL).map(n=>'<button data-itab="'+n+'"'+(panes[n]?'':' disabled')
         +(n===infoTab?' class="on"':'')+'>'+TL[n]+'</button>').join('')
@@ -4221,13 +4311,21 @@ document.getElementById('info-card').addEventListener('click', e=>{
   const tb = e.target.closest('button[data-itab]');
   if (tb){ infoTab = tb.dataset.itab; renderInfoCard(); return; }
   // enchaînements : pose / retrait sur toute la planche sélectionnée
+  const io = e.target.closest('button[data-interopen]');
+  if (io && selected && isEditable(curYear)){
+    const s = io.dataset.interopen, p0 = selected.r+','+selected.c;
+    // un second clic sur le même bouton referme le choix
+    interOpen = (s && !(interOpen && interOpen.slot===s && interOpen.pos===p0)) ? {pos:p0, slot:s} : null;
+    renderInfoCard(); return;
+  }
   const iv = e.target.closest('button[data-inter], button[data-interdel]');
-  if (iv && selected){
+  if (iv && selected && isEditable(curYear)){
     const reg2 = components(getMap(curYear)).find(x=>x.set.has(selected.r+','+selected.c));
     if (reg2){
       pushUndo();
       if (iv.dataset.inter) setInter(curYear, reg2.set, iv.dataset.inter, iv.dataset.ik);
       else setInter(curYear, reg2.set, iv.dataset.interdel, null);
+      interOpen = null;
       saveState(); renderGrids(); renderInfoCard();
     }
     return;
@@ -4796,7 +4894,7 @@ function renderTerrain(){
   html += '<label class="trow" style="margin-top:10px;cursor:pointer" title="Connecté, l’application lit au plus une fois par jour un petit fichier en ligne. Elle n’envoie rien.">'
     + '<input type="checkbox" id="maj-auto"'+(majPrefs().off ? '' : ' checked')+'>&nbsp;Me prévenir des nouvelles versions</label>'
     + '<p class="hint" style="margin-top:2px">Version installée : <b>'+esc(APP_VERSION)+'</b>. Seul contact de l’application avec internet ; rien n’est envoyé.</p>';
-  html += '<div class="btnrow" style="margin-top:10px"><button class="action" id="btn-selftest">🧪 Lancer l’autotest (134 vérifications)</button></div>';
+  html += '<div class="btnrow" style="margin-top:10px"><button class="action" id="btn-selftest">🧪 Lancer l’autotest (139 vérifications)</button></div>';
   html += '<div class="btnrow" style="margin-top:10px">'
     + '<button class="action danger" id="btn-clear-terrain">Vider le terrain (planches)</button>'
     + '<button class="action danger" id="btn-blank-all">Tout vider — repartir de zéro</button>'
@@ -5511,6 +5609,30 @@ function wandApply(y){
   return {kept, before, after: kept ? after : before};
 }
 document.getElementById('btn-wand').addEventListener('click', magicWand);
+/* 🔁 Double culture, depuis la barre d'outils : le bouton rend la fonction visible. Il ne
+   pose rien lui-même : il passe en Inspecter, et dit de cliquer la planche — ou, si une
+   planche est déjà choisie, ouvre tout de suite le choix « avant ». */
+function doubleEligible(k){ return !!k && k!=='inconnu' && CROPS[k] && !CROPS[k].per && CROPS[k].f!=='fleur' && CROPS[k].f!=='autre'; }
+function startDouble(){
+  if (mode!=='cultures'){ showToast('🔁 La double culture se pose en mode <b>Cultures</b>.'); return; }
+  if (!isEditable(curYear)){ showToast('🔁 Année en lecture seule : déverrouillez-la (Réglages → 📅 Année) pour y poser une double culture.'); return; }
+  tool = 'inspect';
+  document.querySelectorAll('button[data-tool]').forEach(x=>x.setAttribute('aria-pressed', x.dataset.tool==='inspect'));
+  switchPanel('inspect'); updateBrushChip();
+  const k = selected ? getMap(curYear)[selected.r+','+selected.c] : null;
+  if (doubleEligible(k)){
+    const it = interAt(curYear, selected.r+','+selected.c) || {};
+    interOpen = {pos: selected.r+','+selected.c, slot: it.a && !it.z ? 'z' : 'a'};
+    renderGrids(); renderInfoCard();
+    const bx = document.getElementById('seq-box'); if (bx) bx.scrollIntoView({behavior:'smooth', block:'nearest'});
+    return;
+  }
+  interOpen = null;
+  renderGrids(); renderInfoCard();
+  showToast('🔁 <b>Cliquez la planche</b> qui doit produire deux fois : à droite, vous choisirez la culture à glisser <b>avant</b> ou <b>après</b> sa culture principale.'
+    + (k ? ' (Une plante vivace, une fleur ou une allée ne s’y prête pas.)' : ''));
+}
+document.getElementById('btn-double').addEventListener('click', startDouble);
 
 /* 💡 Proposer, depuis la barre d'outils : génère un plan pour l'année affichée — le choix
    (proposition depuis l'année précédente / jardin automatique d'après l'historique)
@@ -5965,7 +6087,7 @@ function santeChipsHTML(k, pos, max){
 }
 
 /* ================= Autotest intégré =================
-   134 vérifications : cohérence des données, géométrie, moteur de proposition,
+   139 vérifications : cohérence des données, géométrie, moteur de proposition,
    chaque type d'alerte sur des scénarios fabriqués, état/sauvegarde, rendu.
    Tout l'état est sauvegardé avant et restauré après : lancer l'autotest est sans risque. */
 function runSelfTest(){
@@ -6558,6 +6680,103 @@ function runSelfTest(){
       curYear = cy; delete STATE.years['8000']; delete STATE.inter['8000'];
       return okFollow && !orphan;
     });
+    T('double culture : avant une culture, seules celles qui se récoltent avant son installation', ()=>{
+      const w = interWindow('tomate'), av = interSuggest('tomate', 'a');
+      return av.includes('radis') && !av.includes('carotte') && !av.includes('celeri')
+        && av.every(k=>{ const c = cropCal(k); return !c.r || c.r[0] <= w.install; })
+        && interOk('tomate','a', w.install) && !interOk('tomate','a', w.install+1)
+        && interOk('tomate','z', w.free) && !interOk('tomate','z', w.free-1);
+    });
+    T('double culture : plan — une bande par planche (bord haut = avant, bord bas = après), étiquette en séquence', ()=>withTerrain(['2,2','2,3','3,2','3,3'], ()=>{
+      const y = '8000', garde = STATE.years[y], gi = STATE.inter[y], cy = curYear;
+      try{
+        STATE.years[y] = {'2,2':'tomate','2,3':'tomate','3,2':'tomate','3,3':'tomate'};
+        curYear = y;
+        setInter(y, new Set(['2,2','2,3','3,2','3,3']), 'a', 'radis');
+        setInter(y, new Set(['2,2','2,3','3,2','3,3']), 'z', 'mache');
+        renderGrids();
+        const g = document.getElementById('grid-main');
+        const haut = [...g.querySelectorAll('.cell .ima')].map(e=>e.parentNode.dataset.pos).sort().join('|');
+        const bas = [...g.querySelectorAll('.cell .imz')].map(e=>e.parentNode.dataset.pos).sort().join('|');
+        const lab = [...g.querySelectorAll('.rlab')].map(e=>e.textContent).join(' ');
+        return haut==='2,2|2,3' && bas==='3,2|3,3' && (/radis → .*tomate.* → mâche/.test(lab) || /tomate 🔁/.test(lab));
+      } finally {
+        curYear = cy;
+        if (garde===undefined) delete STATE.years[y]; else STATE.years[y] = garde;
+        if (gi===undefined) delete STATE.inter[y]; else STATE.inter[y] = gi;
+        renderGrids();
+      }
+    }));
+    T('double culture : frise — rangée sous sa culture principale, mois où la planche est prise grisés', ()=>withTerrain(['2,2','2,3'], ()=>{
+      const y = '8000', garde = STATE.years[y], gi = STATE.inter[y];
+      try{
+        STATE.years[y] = {'2,2':'tomate','2,3':'tomate'};
+        setInter(y, new Set(['2,2','2,3']), 'a', 'radis');
+        setInter(y, new Set(['2,2','2,3']), 'z', 'mache');
+        const d = document.createElement('div'); d.innerHTML = ganttHTML(y);
+        const noms = [...d.querySelectorAll('.gantt .gn')];
+        const i = noms.findIndex(e=>/Tomate/.test(e.textContent));
+        const ordre = noms.slice(i, i+3).map(e=>e.dataset.sub || 'p').join('');
+        // les 12 cases de la ligne « avant : radis » suivent son nom
+        const sub = noms[i+1]; const cases = []; let e = sub.nextElementSibling;
+        for (let n=0; n<12; n++){ cases.push(e); e = e.nextElementSibling; }
+        const w = interWindow('tomate');
+        return noms.length===3 && ordre==='paz' && /Radis/.test(sub.textContent) && /avant/.test(sub.textContent)
+          && cases[w.install].classList.contains('gx') && !cases[w.install-1].classList.contains('gx')
+          && cases[2].classList.contains('gs')
+          && /double culture/.test(d.querySelector('.glegend.gkey').textContent);
+      } finally {
+        if (garde===undefined) delete STATE.years[y]; else STATE.years[y] = garde;
+        if (gi===undefined) delete STATE.inter[y]; else STATE.inter[y] = gi;
+      }
+    }));
+    T('double culture : tâches du mois et achats disent « avant / après » quoi, hors des mois pris', ()=>withTerrain(['2,2','2,3'], ()=>{
+      const y = '8000', garde = STATE.years[y], gi = STATE.inter[y];
+      try{
+        STATE.years[y] = {'2,2':'tomate','2,3':'tomate'};
+        setInter(y, new Set(['2,2','2,3']), 'a', 'radis');
+        const mars = calTasks(y, 3).semer.find(t=>t.k==='radis');
+        const aout = calTasks(y, 8);
+        const ach = shoppingList(y).find(r=>r.k==='radis');
+        return mars && mars.inter && mars.ctx==='avant tomate'
+          && !aout.semer.some(t=>t.k==='radis') && !aout.recolter.some(t=>t.k==='radis')
+          && ach && ach.inter && ach.ctx==='avant tomate';
+      } finally {
+        if (garde===undefined) delete STATE.years[y]; else STATE.years[y] = garde;
+        if (gi===undefined) delete STATE.inter[y]; else STATE.inter[y] = gi;
+      }
+    }));
+    T('double culture : bouton de la barre d’outils et bandeau avant → culture → après de l’inspecteur', ()=>{
+      const y = '8000', garde = STATE.years[y], gi = STATE.inter[y];
+      const cy = curYear, sel = selected, tl = tool, io = interOpen;
+      const card = document.getElementById('info-card'), toast = document.getElementById('toast'), th = toast.hidden, tx = toast.innerHTML;
+      try{
+        STATE.years[y] = {'2,2':'tomate'}; delete STATE.inter[y];
+        curYear = y; selected = null;
+        startDouble();                                   // rien de choisi : on est guidé
+        const guide = !toast.hidden && /Cliquez la planche/.test(toast.textContent) && tool==='inspect';
+        selected = {r:2, c:2};
+        renderInfoCard();
+        const vides = card.querySelectorAll('.seq button.seqstep.vide[data-interopen]').length===2
+          && !!card.querySelector('.seq .seqstep.main') && !card.querySelector('.seqpick');
+        startDouble();                                   // planche choisie : le choix « avant » s'ouvre
+        const choix = interOpen && interOpen.slot==='a' && !!card.querySelector('.seqpick button[data-inter="a"][data-ik="radis"]');
+        setInter(y, new Set(['2,2']), 'a', 'radis'); interOpen = null; renderInfoCard();
+        const pose = /Radis/.test(card.querySelector('.seq [data-seq="a"]').textContent)
+          && !!card.querySelector('.seq button[data-interdel="a"]')
+          && card.querySelectorAll('.seq button.seqstep.vide').length===1;
+        startDouble();                                   // « avant » est pris : c'est « après » qui s'ouvre
+        const suite = interOpen && interOpen.slot==='z';
+        return !!document.getElementById('btn-double') && guide && vides && choix && pose && suite;
+      } finally {
+        curYear = cy; selected = sel; tool = tl; interOpen = io;
+        toast.hidden = th; toast.innerHTML = tx;
+        if (garde===undefined) delete STATE.years[y]; else STATE.years[y] = garde;
+        if (gi===undefined) delete STATE.inter[y]; else STATE.inter[y] = gi;
+        document.querySelectorAll('button[data-tool]').forEach(x=>x.setAttribute('aria-pressed', x.dataset.tool===tool));
+        renderGrids(); renderInfoCard();
+      }
+    });
     T('enchaînements : repeindre ou gommer une case les efface', ()=>{
       STATE.years['8000'] = {'2,2':'tomate'};
       setInter('8000', new Set(['2,2']), 'z', 'mache');
@@ -6573,7 +6792,7 @@ function runSelfTest(){
         return withTerrain(['0,0'], ()=>{
           STATE.years[y] = {'0,0':'tomate'};
           const d = document.createElement('div'); d.innerHTML = ganttHTML(y);
-          const pastilles = [...d.querySelectorAll('.glegend.gkey .gc')].map(e=>e.dataset.key);
+          const pastilles = [...d.querySelectorAll('.glegend.gkey .gc[data-key]')].map(e=>e.dataset.key);
           const txt = d.querySelector('.glegend.gkey').textContent;
           return pastilles.join('|')==='gs|gp|gr|gs gr' && /semis possible/.test(txt) && /plantation/.test(txt)
             && /récolte/.test(txt) && /gel/.test(txt) && /double culture/.test(txt)
@@ -6916,15 +7135,15 @@ function runSelfTest(){
       curYear = cy; delete STATE.years['8000'];
       return barOn && hasSrc && hasStripes && hasDim && barOff;
     });
-    T('inspecteur : onglets Infos/Suggestions/Double culture/Santé, alliées à peindre', ()=>{
+    T('inspecteur : onglets Infos/Suggestions/Santé, double culture hors onglet, alliées à peindre', ()=>{
       STATE.years['8000'] = {'2,2':'tomate'};
       const cy = curYear, sel = selected, it = infoTab;
       curYear = '8000'; selected = {r:2, c:2}; infoTab = 'sante';
       renderInfoCard();
       const card = document.getElementById('info-card');
-      const tabs = card.querySelectorAll('button[data-itab]').length===4
-        && card.querySelectorAll('.ipane').length===4
-        && /Double culture/.test(card.innerHTML);
+      const tabs = card.querySelectorAll('button[data-itab]').length===3
+        && card.querySelectorAll('.ipane').length===3
+        && !card.querySelector('[data-itab="double"]');
       const santeOn = card.querySelector('.ipane[data-ipane="sante"]').classList.contains('on');
       const ally = card.querySelector('.ipane[data-ipane="sante"]').innerHTML.includes('data-pick="oeillet_inde"');
       curYear = cy; selected = sel; infoTab = it; delete STATE.years['8000'];
@@ -7208,7 +7427,7 @@ function runSelfTest(){
    LIT un petit fichier public qui donne le numéro de la dernière version. Elle n'envoie rien.
    Au plus une fois par jour, désactivable dans Réglages → Terrain, jamais de mise à jour
    automatique : elle prévient, la personne décide. Hors connexion, l'échec est silencieux. */
-const APP_VERSION = '2026-12-19.4';
+const APP_VERSION = '2026-12-19.5';
 const MAJ_URL = 'https://fortafai-collab.github.io/mon-potager/version.json';
 const MAJ_KEY = 'potager.maj';      // clé à part : le format de « potager.v2 » ne bouge pas
 const MAJ_JOUR = 24*3600*1000;
