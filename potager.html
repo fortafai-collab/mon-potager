@@ -1173,6 +1173,7 @@ footer.note{color:var(--muted); font-size:12.5px; margin-top:26px; border-top:1p
     </ul>
     <p><b>Passer d'un appareil à l'autre</b> (ou du site au fichier téléchargé) : sauvegardez dans un fichier sur le premier, envoyez-vous ce fichier, puis rechargez-le sur le second. C'est aussi la façon de <b>donner votre jardin</b> à quelqu'un — sinon, chacun garde le sien.</p>
     <p class="hint">Le plan s'exporte aussi en image (<b>PNG</b>) ou en <b>PDF</b> depuis la barre d'outils : pratique à imprimer, mais ce ne sont pas des sauvegardes — on ne peut pas les recharger.</p>
+    <p class="hint" id="visites-note" hidden><b>Ce que le site compte.</b> Quand vous ouvrez l'application sur le site public, le site compte <b>une visite</b> : un simple compteur, sans cookie, qui ne sait rien de vous ni de votre jardin. Il sert à l'auteur à savoir si l'application est utilisée. Le fichier enregistré sur votre appareil, lui, ne compte rien.</p>
     </div>
     <div class="hsec" data-hsec="11">
     <h3>Crédits des photos</h3>
@@ -4894,7 +4895,7 @@ function renderTerrain(){
   html += '<label class="trow" style="margin-top:10px;cursor:pointer" title="Connecté, l’application lit au plus une fois par jour un petit fichier en ligne. Elle n’envoie rien.">'
     + '<input type="checkbox" id="maj-auto"'+(majPrefs().off ? '' : ' checked')+'>&nbsp;Me prévenir des nouvelles versions</label>'
     + '<p class="hint" style="margin-top:2px">Version installée : <b>'+esc(APP_VERSION)+'</b>. Seul contact de l’application avec internet ; rien n’est envoyé.</p>';
-  html += '<div class="btnrow" style="margin-top:10px"><button class="action" id="btn-selftest">🧪 Lancer l’autotest (139 vérifications)</button></div>';
+  html += '<div class="btnrow" style="margin-top:10px"><button class="action" id="btn-selftest">🧪 Lancer l’autotest (140 vérifications)</button></div>';
   html += '<div class="btnrow" style="margin-top:10px">'
     + '<button class="action danger" id="btn-clear-terrain">Vider le terrain (planches)</button>'
     + '<button class="action danger" id="btn-blank-all">Tout vider — repartir de zéro</button>'
@@ -6087,7 +6088,7 @@ function santeChipsHTML(k, pos, max){
 }
 
 /* ================= Autotest intégré =================
-   139 vérifications : cohérence des données, géométrie, moteur de proposition,
+   140 vérifications : cohérence des données, géométrie, moteur de proposition,
    chaque type d'alerte sur des scénarios fabriqués, état/sauvegarde, rendu.
    Tout l'état est sauvegardé avant et restauré après : lancer l'autotest est sans risque. */
 function runSelfTest(){
@@ -6530,6 +6531,15 @@ function runSelfTest(){
       return lis.length===total && total>150
         && lis.every(li=>{ const a = li.querySelector('a'); return a && a.href.startsWith('https://') && a.rel==='noopener'; })
         && lis.filter(li=>li.querySelector('a').href.startsWith('https://commons.wikimedia.org/wiki/File:')).length > total-10;
+    });
+    T('compteur de visites : seulement sur le site public, jamais depuis un fichier, éteint sans code', ()=>{
+      const u = visiteUrl('exemple', '/application');
+      return visiteDue(VISITES_HOTE, 'exemple') && !visiteDue('', 'exemple') && !visiteDue('localhost', 'exemple')
+        && !visiteDue(VISITES_HOTE, '') && !visiteDue(VISITES_HOTE, 'a/b') && !visiteDue(VISITES_HOTE, 'a.b')
+        && u.startsWith('https://exemple.goatcounter.com/count?p=%2Fapplication&rnd=')
+        && document.getElementById('visites-note').hidden === !VISITES_CODE
+        // rien du jardin ne peut partir : l'adresse ne contient que la page et un nombre au hasard
+        && !/potager\.v2|localStorage|STATE/.test(visiteUrl.toString());
     });
     T('nouvelle version : comparaison des numéros (dates, seconde sortie du jour, illisibles)', ()=>
       versionNewer('2027-01-05','2026-12-18') && !versionNewer('2026-12-18','2026-12-18')
@@ -7427,8 +7437,24 @@ function runSelfTest(){
    LIT un petit fichier public qui donne le numéro de la dernière version. Elle n'envoie rien.
    Au plus une fois par jour, désactivable dans Réglages → Terrain, jamais de mise à jour
    automatique : elle prévient, la personne décide. Hors connexion, l'échec est silencieux. */
-const APP_VERSION = '2026-12-19.5';
+const APP_VERSION = '2026-12-22.1';
 const MAJ_URL = 'https://fortafai-collab.github.io/mon-potager/version.json';
+/* ================= Compteur de visites du site (décision 006) =================
+   Seconde exception à « zéro appel réseau », et la dernière. Quand l'application est ouverte
+   SUR LE SITE PUBLIC, elle demande une image d'un pixel à un service de comptage : il compte
+   une visite, rien d'autre. Rien du jardin ne part, aucun cookie, aucun identifiant.
+   Le fichier enregistré sur un appareil ne compte jamais (visiteDue regarde l'adresse).
+   VISITES_CODE vide = compteur éteint. */
+const VISITES_CODE = 'ai-collab';
+const VISITES_HOTE = 'fortafai-collab.github.io';
+function visiteDue(hote, code){ return /^[a-z0-9-]+$/.test(code || '') && hote === VISITES_HOTE; }
+function visiteUrl(code, page){ return 'https://'+code+'.goatcounter.com/count?p='+encodeURIComponent(page)+'&rnd='+Math.random().toString(36).slice(2); }
+function compterVisite(){
+  try{
+    if (!visiteDue(location.hostname, VISITES_CODE)) return;
+    new Image().src = visiteUrl(VISITES_CODE, '/application');
+  }catch(e){ /* le comptage ne doit jamais gêner l'application */ }
+}
 const MAJ_KEY = 'potager.maj';      // clé à part : le format de « potager.v2 » ne bouge pas
 const MAJ_JOUR = 24*3600*1000;
 function majPrefs(){
@@ -7812,6 +7838,9 @@ renderCredits();
 document.getElementById('foot-version').textContent = 'Version '+APP_VERSION+'.';
 document.getElementById('btn-maj').addEventListener('click', checkUpdateNow);
 checkUpdate();
+compterVisite();
+// l'aide ne parle du compteur que s'il existe
+{ const vn = document.getElementById('visites-note'); if (vn) vn.hidden = !VISITES_CODE; }
 </script>
 </body>
 </html>
